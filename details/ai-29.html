@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>26i-0113-26i-0114 — LocalMOSS AI Usage Audit</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5f9; color: #0f172a; }
+  .top-bar { background: #0f172a; color: #f8fafc; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 3px solid #d97706; }
+  .btn { border: 1px solid #475569; background: #1e293b; color: #fff; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; text-decoration: none; }
+  .btn:hover { background: #334155; }
+  .container { max-width: 1320px; margin: 0 auto; padding: 18px 20px; }
+  .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px 18px; margin-bottom: 14px; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; margin: 2px; }
+  .badge.high { background: #fee2e2; color: #b91c1c; }
+  .badge.med { background: #fef3c7; color: #b45309; }
+  .badge.low { background: #dcfce7; color: #15803d; }
+  .badge.info { background: #e0e7ff; color: #3730a3; }
+  .badge.oop { background: #f3e8ff; color: #7e22ce; border: 1px solid #d8b4fe; }
+  .code-scroll { border: 1px solid #cbd5e1; border-radius: 8px; overflow: auto; max-height: 62vh; background: #fff; font-family: Consolas, monospace; font-size: 12.5px; line-height: 1.48; }
+  .code-line { display: flex; padding-right: 10px; white-space: pre; min-height: 18px; }
+  .ln { width: 48px; min-width: 48px; text-align: right; padding-right: 10px; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; background: #f8fafc; }
+  .lc { padding-left: 10px; flex: 1; }
+  .ai-note { font-size: 10px; background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 3px; margin-left: 10px; font-family: sans-serif; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <div>
+    <div style="font-size:16px;font-weight:700;" id="aiHeader"></div>
+    <div style="font-size:12px;color:#cbd5e1;margin-top:2px;" id="aiSub"></div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <button class="btn" id="aiViewBtn" onclick="toggleAiView()" style="background:#2563eb;border-color:#2563eb;">View: Flagged Snippets Only</button>
+    <a class="btn" href="../report.html">&larr; Main Summary</a>
+    <button class="btn" onclick="window.close()">Close Tab</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="card" id="oopCard" style="display:none;border-color:#d8b4fe;background:#faf5ff;"></div>
+  <div class="card" id="signalsCard"></div>
+  <div class="card" id="pairsCard"></div>
+  <div id="filesContainer"></div>
+</div>
+
+<script id="ai-data" type="application/json">{"report":{"projId":29,"name":"26i-0113-26i-0114","score":1,"level":"Low","structCount":0,"classCount":0,"oopFindings":[],"totalNonBaseLines":801,"totalAiCodeLines":8,"nonBaseFileCount":8,"totalFlaggedLines":8,"flaggedBlocksCount":1,"totalStrongMarkers":1,"categoryCounts":{"LLM Helper Decomposition":1,"Defensive Guard Pattern":1},"styleFlags":["Static lookup table pattern","6 early-return guard clauses"],"whySummary":["8 of 801 student code lines (1%) sit inside 1 AI-flagged function/struct block(s) across 1 of 8 file(s).","Static lookup table pattern","6 early-return guard clauses"],"fileFindings":[{"fileId":517,"relPath":"src/core/simulator.cpp","lineCount":421,"nonBaseLines":301,"aiCodeLines":8,"fileAiPct":3,"flaggedCount":1,"aiUnits":[{"startLine":49,"endLine":57,"signature":"static const char* connectionName(char conn) {","codeLineCount":8,"unitScore":16,"categories":["LLM Helper Decomposition","Defensive Guard Pattern"],"reasons":["Static lookup table pattern","6 early-return guard clauses"],"hitLines":[]}],"advHeaders":[{"line":9,"code":"#include <sstream>"}]}]},"files":{"517":{"id":517,"relPath":"src/core/simulator.cpp","lines":["#include \"simulator.h\"","#include \"physics.h\"","#include \"switches.h\"","#include \"logger.h\"","#include \"viewer_iface.h\"","#include \"util.h\"","#include \"level.h\"","#include <iostream>","#include <sstream>","#include <iomanip>","using namespace std;","","// Modular simulation loop using primitive variables","","//Reads one whole typed line (max 255 characters) and trims it. ","static bool readLine(char buffer[MAX_LINE_LEN]) {","    if (cin.getline(buffer, MAX_LINE_LEN)) {","        trimWhitespace(buffer);","        return true;","    }","    if (cin.eof()) return false;","    cin.clear();","    cin.ignore(10000, '\\n');","    buffer[0] = '\\0';","    return true;","}","","//Looks for a symbol in a room's item list.","static int findEntity(const char items[MAX_ENTITIES_PER_ROOM], int count, char symbol) {","    for (int i = 0; i < count; i++) {","        if (items[i] == symbol)","        return i;","    }","    return -1;","}","","//Removes a symbol from a room's item list","static void removeEntity(char items[MAX_ENTITIES_PER_ROOM], int& count, char symbol) {","    int index = findEntity(items, count, symbol);","    if (index == -1) return;","    for (int i = index; i < count - 1; i++) {","        items[i] = items[i + 1];","    }","    count--;","    items[count] = ENT_NONE; //clear the last slot","}","","//Converts a connection symbol into readable text","static const char* connectionName(char conn) {","    if (conn == CONN_DOOR) return \"a door\";","    if (conn == CONN_WINDOW) return \"a window\";","    if (conn == CONN_LOCKED_DOOR) return \"the locked door\";","    if (conn == CONN_STAIRS) return \"the stairs\";","    if (conn == CONN_LIFT1) return \"Lift 1\";","    if (conn == CONN_LIFT2) return \"Lift 2\";","    return \"a passage\";","}","","//Prints the list of commands when the player types help","static void printHelp() {","    cout<<\"Commands:\\n\";","    cout<<\"  move F R      go to room F-R           (example: move 3 2)\\n\";","    cout<<\"  inspect       search this room for items and clues\\n\";","    cout<<\"  collect X     pick up item X           (example: collect <)\\n\";","    cout<<\"  use X         use item X from your bag (example: use %)\\n\";","    cout<<\"  unlock CODE   try a code on the cabinet (example: unlock 123)\\n\";","    cout<<\"  map           show the building map\\n\";","    cout<<\"  objectives    show the mission checklist\\n\";","    cout<<\"  save          save the game\\n\";","    cout<<\"  quit          save and exit (resume later)\\n\";","    cout<<\"  help          show this list\\n\";","}","","//handles move F R","bool handleMoveCommand(int targetFloor, int targetRoom,int& currentFloor, int& currentRoom,int& energy, int& time,","    const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,","    int& emergencyTripsLeft, bool lift2Operational){","","","    if (targetFloor < 1 || targetFloor > NUM_FLOORS || targetRoom < 1 || targetRoom > ROOMS_PER_FLOOR) {","        cout << \"That room does not exist. Floors are 1-5 and rooms are 1-4.\\n\";","        return false;","    }","    if (targetFloor == currentFloor && targetRoom == currentRoom) {","        std::cout << \"You are already in that room.\\n\";","        return false;","    }","","    char conn = CONN_NONE;","    if (!isDirectlyConnected(currentFloor, currentRoom, targetFloor, targetRoom, horizontalConn, conn)) {","        cout << \"There is no direct way from F\" << currentFloor << \"-R\" << currentRoom<< \" to F\" << targetFloor << \"-R\" << targetRoom << \".\\n\";","        return false;","    }","","    if (conn == CONN_LIFT2 && !canUseLift2(currentFloor, targetFloor, lift2Operational, emergencyTripsLeft)) {","        cout << \"Lift 2 has no power and no emergency trips left. Install the Fuse in F3-R4.\\n\";","        return false;","    }","","    if (!canTraverse(targetFloor, targetRoom, conn, inventory, inventoryCount,","                     emergencyTripsLeft, lift2Operational)) {","        if (conn == CONN_SOLID_WALL) cout << \"A solid wall blocks the way.\\n\";","        else if (conn == CONN_LOCKED_DOOR) cout << \"The door is locked. You need the Master Key.\\n\";","        else if (lift2Operational) cout << \"Lift 2 works, but you need the Lift Pass.\\n\";","        else cout << \"Lift 2 has no power. You need the Emergency Access Card.\\n\";","        return false;","    }","","    int deltaEnergy = COST_MOVE_ORDINARY_ENERGY;","    int deltaTime = COST_MOVE_ORDINARY_TIME;","    if (conn == CONN_WINDOW) {","        deltaEnergy = COST_MOVE_WINDOW_ENERGY;","        deltaTime = COST_MOVE_WINDOW_TIME;","    } else if (conn == CONN_LIFT1 || conn == CONN_LIFT2) {","        deltaEnergy = COST_MOVE_LIFT_ENERGY;","        deltaTime = COST_MOVE_LIFT_TIME;","    }","    if (conn == CONN_LIFT2 && !lift2Operational) emergencyTripsLeft--;","","    applyResourceDelta(energy, time, deltaEnergy, deltaTime);","    currentFloor = targetFloor;","    currentRoom = targetRoom;","    cout << \"You moved to F\" << currentFloor << \"-R\" << currentRoom<< \" using \" << connectionName(conn) << \".\\n\";","    return true;","    }","","bool handleInspectCommand(int currentFloor, int currentRoom,int& energy, int& time,const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],","    int entityCount,bool objectives[NUM_OBJECTIVES], int& score){","        applyResourceDelta(energy, time, COST_INSPECT_ENERGY, COST_INSPECT_TIME);","        renderRoomDetails(currentFloor, currentRoom, roomEntities, entityCount);","        for (int i = 0; i < entityCount; i++) {","            char item = roomEntities[currentFloor - 1][currentRoom - 1][i];","            int clue = -1;","            if (item == ENT_CLUE_4) clue = OBJ_CLUE_4;","            else if (item == ENT_CLUE_2) clue = OBJ_CLUE_2;","            else if (item == ENT_CLUE_7) clue = OBJ_CLUE_7;","            if (clue != -1 && !objectives[clue]) {","                objectives[clue] = true;","                applyScoreDelta(score, SCORE_CLUE_FOUND);","                cout << \"You found clue digit \" << item << \" (+\" << SCORE_CLUE_FOUND << \" points).\\n\";","            }","        }","        return true;","    }","//handels collect X (is X in room, can it be picked)","bool handleCollectCommand(char itemSymbol, int currentFloor, int currentRoom,int& energy, int& time, int& score,","    char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int& entityCount,","    char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,bool objectives[NUM_OBJECTIVES]){","","    char* items = roomEntities[currentFloor - 1][currentRoom - 1];","","    if (findEntity(items, entityCount, itemSymbol) == -1) {","        cout<<\"There is no item '\"<<itemSymbol<<\"' here. Type inspect to see this room.\\n\";","        return false;","    }","    if (itemSymbol==ENT_CLUE_4 || itemSymbol==ENT_CLUE_2 || itemSymbol==ENT_CLUE_7) {","        cout << \"Clue digits cannot be picked up. Type inspect to read them.\\n\";","        return false;","    }","    if (itemSymbol == ENT_CAT || itemSymbol == ENT_PASSENGER || itemSymbol == ENT_CONTROL_PANEL) {","        cout<<\"You cannot pick that up. Try to use an item here instead.\\n\";","        return false;","    }","    if (itemSymbol==ENT_CABINET_TRAIN_KEY && !objectives[OBJ_CABINET_UNLOCKED]) {","        cout<<\"The cabinet is locked. Type: unlock <code>\\n\";","        return false;","    }","","    //+25 Energy at once,removed from the room.same idea for the Toolkit (+15 Energy) and the Token (+15 Time).","    if (itemSymbol == ENT_ENERGY_PACK){","        applyResourceDelta(energy, time, BONUS_ENERGY_PACK, 0);","        removeEntity(items, entityCount, itemSymbol);","        cout << \"Energy Pack used: +\" << BONUS_ENERGY_PACK << \" Energy.\\n\";","        return true;","    }","    if (itemSymbol == ENT_EMERGENCY_TOOLKIT) {","        applyResourceDelta(energy, time, BONUS_EMERGENCY_TOOLKIT, 0);","        removeEntity(items, entityCount, itemSymbol);","        cout<<\"Emergency Toolkit used: +\"<<BONUS_EMERGENCY_TOOLKIT<<\" Energy.\\n\";","        return true;","    }","    if (itemSymbol == ENT_OBSERVATION_TOKEN) {","        applyResourceDelta(energy, time, 0, BONUS_OBSERVATION_TOKEN);","        removeEntity(items, entityCount, itemSymbol);","        cout<<\"Observation Token used: +\"<<BONUS_OBSERVATION_TOKEN<<\" Time.\\n\";","        return true;","    }","","    if (!addItem(inventory, inventoryCount, itemSymbol)) {","        cout<<\"Your inventory is full.\\n\";","        return false;","    }","    removeEntity(items, entityCount, itemSymbol);","    applyResourceDelta(energy, time, COST_ITEM_PICKUP_ENERGY, COST_ITEM_PICKUP_TIME);","","    if (itemSymbol == ENT_MASTER_KEY) {","        objectives[OBJ_MASTER_KEY] = true;","        applyScoreDelta(score, SCORE_KEY_COLLECT);","    } else if (itemSymbol == ENT_FUSE) {","        objectives[OBJ_FUSE_COLLECTED] = true;","    } else if (itemSymbol == ENT_LIFT_PASS) {","        objectives[OBJ_LIFT_PASS] = true;","        applyScoreDelta(score, SCORE_LIFT_PASS);","    } else if (itemSymbol == ENT_CAT_CARRIER) {","        objectives[OBJ_CAT_CARRIER] = true;","    } else if (itemSymbol == ENT_CABINET_TRAIN_KEY) {","        objectives[OBJ_TRAIN_KEY] = true;","        applyScoreDelta(score, SCORE_TRAIN_KEY);","    }","    cout << \"You picked up: \" << getEntityName(itemSymbol) << \".\\n\";","    return true;","}","","//Handles use X","bool handleUseCommand(char itemSymbol, int currentFloor, int currentRoom,int& energy, int& time, int& score,","    char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,bool objectives[NUM_OBJECTIVES]){","","    if (!hasItem(inventory, inventoryCount, itemSymbol)){ //You must have X.","        cout<<\"You do not have item '\"<<itemSymbol<<\"'.\\n\";","        return false;","    }","","    bool used=false;","    //Medical Kit in F4-R1 rescues the passenger (+100, the kit is used up).","    if (itemSymbol == ENT_MEDICAL_KIT && currentFloor == 4 && currentRoom == 1){ ","        removeItem(inventory, inventoryCount, ENT_MEDICAL_KIT);","        objectives[OBJ_PASSENGER_RESCUED]=true;","        applyScoreDelta(score, SCORE_RESCUE_PASSENGER);","        cout << \"You treated the injured passenger. Passenger rescued!\\n\";","        used = true;","","    //Cat Carrier in F3-R3 secures the cat (+100)","    }else if (itemSymbol == ENT_CAT_CARRIER && currentFloor == 3 && currentRoom == 3 &&","               !objectives[OBJ_CAT_SECURED]) {","        objectives[OBJ_CAT_SECURED] = true;","        applyScoreDelta(score, SCORE_SECURE_CAT);","        cout << \"The cat is safe inside the carrier. Cat secured!\\n\";","        used = true;","","    //Fuse in F3-R4 installs it (+20).","    } else if (itemSymbol == ENT_FUSE && currentFloor == 3 && currentRoom == 4) {","        used=installFuseControlPanel(inventory, inventoryCount, objectives, score);","        if (used) cout << \"Fuse installed in the Control Panel. Lift 2 works again!\\n\";","    ","    //Train Key in F5-R2 boards the train (+100, plus +100 victory) but ONLY if the passenger,the cat,the Fuse and the Lift Pass are done.","    } else if (itemSymbol == ENT_CABINET_TRAIN_KEY && currentFloor == 5 && currentRoom == 2) {","        bool ready = objectives[OBJ_PASSENGER_RESCUED] && objectives[OBJ_CAT_SECURED] &&","                     objectives[OBJ_FUSE_INSTALLED] && objectives[OBJ_LIFT_PASS];","        if (!ready) {","            cout << \"You cannot leave yet. Rescue the passenger and the cat, and repair Lift 2 first.\\n\";","            return false;","        }","        objectives[OBJ_TRAIN_PREPARED] = true;","        objectives[OBJ_MISSION_WON] = true;","        applyScoreDelta(score, SCORE_PREPARE_TRAIN);","        applyScoreDelta(score, SCORE_MISSION_VICTORY);","        cout << \"The Train Key starts the engine. Everyone is on board!\\n\";","        used = true;","    }","","    ","    if (!used) {","        cout << \"You cannot use the \" << getEntityName(itemSymbol) << \" here.\\n\";","        return false;","    }","    applyResourceDelta(energy, time, COST_ITEM_USE_ENERGY, COST_ITEM_USE_TIME);","    return true;","}","","","//Handles unlock CODE","bool handleUnlockCabinetCommand(const char* code, int currentFloor, int currentRoom,bool objectives[NUM_OBJECTIVES],int& score,","    char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int& entityCount){","","    ","    char* items = roomEntities[currentFloor - 1][currentRoom - 1];","","    if (findEntity(items, entityCount, ENT_CABINET_TRAIN_KEY) == -1) {","        cout << \"There is no cabinet here.\\n\";","        return false;","    }","    if (objectives[OBJ_CABINET_UNLOCKED]){","        cout << \"The cabinet is already open. Type: collect ^\\n\";","        return false;","    }","    //verifyCabinetCode checks the 3 clues and the code 427. ","    if (!verifyCabinetCode(code, objectives)){","        cout << \"The cabinet stays locked. Wrong code, or you have not found all 3 clue digits.\\n\";","        return false;","    }","","    //Success:cabinet unlocked (+30).","    objectives[OBJ_CABINET_UNLOCKED]=true;","    applyScoreDelta(score, SCORE_CABINET_UNLOCK);","    cout << \"Click! The cabinet opens. The Train Key is inside. Type: collect ^\\n\";","    //the player types collect to take the Train Key","    return true;","}"," ","//Returns true when the game must stop:a victory, or Energy or Time is 0.","bool checkEndConditions(int energy, int time, const bool objectives[NUM_OBJECTIVES]){","    if (objectives[OBJ_MISSION_WON]) return true; //train boarded","    return energy <= 0 || time <= 0; //ran out of energy or time ","}","","","","void runSimulation(int& playerFloor, int& playerRoom,int& energy, int& time, int& score,char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,","    bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft,char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],","    char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]){","        ","        char line[MAX_LINE_LEN];","        cout << \"Resume saved game? (y/n): \";","        if (!readLine(line)) return;","        bool resumed = false;","        if (line[0] == 'y' || line[0] == 'Y'){","            resumed = loadGameStateFromFile(SAVE_FILE, playerFloor, playerRoom, energy, time, score,inventory, inventoryCount, objectives, emergencyTripsLeft,","                roomEntities, entityCounts);","                if (resumed){","                    cout<<\"Saved game loaded.\\n\";","                }else{","                    cout << \"No valid saved game found. Starting a new game.\\n\";","                    loadBuildingMap(MAP_FILE, horizontalConn, roomEntities, entityCounts);","                    loadInitialState(INIT_FILE, playerFloor, playerRoom, energy, time, score,inventory, inventoryCount, objectives, emergencyTripsLeft);","                }","        }","        bool roomChosen = resumed;","        while (!roomChosen){","            cout<<\"Choose your start room. Type floor (1-5) and room (1-4), e.g. 1 1: \";","            if (!readLine(line)) return;","            int f = 0;","            int r = 0;","            istringstream in(line);","            if (in >> f >> r && validateStartingRoom(f, r, horizontalConn)) {","                playerFloor = f;","                playerRoom = r;","                roomChosen = true;","            }else{","                cout << \"That is not a valid room. Try again.\\n\";","            }","        }","        bool quitGame = false;","        while (!quitGame && !checkEndConditions(energy, time, objectives)){","            clearScreen();","            renderDashboard(playerFloor, playerRoom, energy, time, score,inventory, inventoryCount, emergencyTripsLeft);","            cout<<\"Command (type help): \";","            if (!readLine(line)){","                cout << \"\\nNo more input. Exiting without saving.\\n\";","                return;","            }","            char command[MAX_NAME_LEN] = \"\";","            istringstream in(line);","            in>>setw(MAX_NAME_LEN)>> command;","            int f=playerFloor-1;","            int r=playerRoom-1;","            ","            if (stringEquals(command, \"move\")) {","                int targetFloor = 0;","                int targetRoom = 0;","                if (in >> targetFloor >> targetRoom){","                    handleMoveCommand(targetFloor, targetRoom, playerFloor, playerRoom, energy, time,horizontalConn, inventory, inventoryCount,","                        emergencyTripsLeft, objectives[OBJ_LIFT2_ACTIVE]);","                }else{","                    cout << \"Type it like this: move 3 2\\n\";","                }","            }else if (stringEquals(command, \"inspect\")){","                handleInspectCommand(playerFloor,playerRoom, energy, time, roomEntities,entityCounts[f][r], objectives, score);","            }else if (stringEquals(command, \"collect\")){","                char item = ' ';","                if (in >> item){","                    handleCollectCommand(item, playerFloor, playerRoom, energy, time, score,roomEntities, entityCounts[f][r],","                        inventory, inventoryCount, objectives);","                }else{","                    cout << \"Type it like this: collect <\\n\";","                }","            } else if (stringEquals(command, \"use\")){","                char item = ' ';","                if (in >> item){","                    handleUseCommand(item, playerFloor, playerRoom, energy, time, score,inventory, inventoryCount, objectives);","                }else{","                    cout << \"Type it like this: use %\\n\";","                }","            }else if (stringEquals(command, \"unlock\")){","                char code[MAX_NAME_LEN] = \"\";","                if (in >>setw(MAX_NAME_LEN) >> code){","                    handleUnlockCabinetCommand(code, playerFloor, playerRoom, objectives, score,roomEntities, entityCounts[f][r]);","                }else{","                    cout << \"Type it like this: unlock 123\\n\";","                }","            }else if (stringEquals(command, \"map\")) {","                renderAsciiBuilding(playerFloor, playerRoom);","            }else if (stringEquals(command, \"objectives\")) {","                renderObjectivesChecklist(objectives);","            }else if (stringEquals(command, \"save\") || stringEquals(command, \"quit\")) {","                bool saved = saveGameStateToFile(SAVE_FILE, playerFloor, playerRoom, energy, time, score,","                    inventory, inventoryCount, objectives, emergencyTripsLeft,roomEntities, entityCounts);","                    if (saved) cout<< \"Game saved to \" << SAVE_FILE << \".\\n\";","                    else cout << \"Error: could not save. Check that the out folder exists.\\n\";","                    if (stringEquals(command, \"quit\")) quitGame = true;","                }else if (stringEquals(command, \"help\")){","                    printHelp();","                }else if (command[0] != '\\0'){","                    cout << \"Unknown command. Type help to see all commands.\\n\";","                }","            }","            if (quitGame){","                cout << \"Game paused. Run the program again and answer y to continue.\\n\";","                return;","            }","            bool victory = objectives[OBJ_MISSION_WON];","            if (!victory) objectives[OBJ_MISSION_FAILED] = true;","            if (victory) printHeader(\"MISSION COMPLETE - YOU CAUGHT THE LAST TRAIN!\");","            else printHeader(\"MISSION FAILED - you ran out of Energy or Time\");","            cout << \"Final score : \" << score << \" / \" << MAX_SCORE << \"\\n\";","            cout << \"Energy left : \" << energy << \"\\n\";","            cout << \"Time left   : \" << time << \"\\n\";","            renderObjectivesChecklist(objectives);","            writeGameSummaryReport(SUMMARY_FILE, score, energy, time, objectives, victory);","}","    ","                   "]}},"linkedPairs":[{"pairId":152,"partner":"26i0028-26i0049","selfPct":29,"linesMatched":243},{"pairId":164,"partner":"PF-Project-i262517-i262503","selfPct":27,"linesMatched":237},{"pairId":189,"partner":"PF-Project-i260150-i260040","selfPct":22,"linesMatched":225},{"pairId":199,"partner":"26i-2530-26i-2504","selfPct":22,"linesMatched":221}]}</script>
+<script>
+const D = JSON.parse(document.getElementById('ai-data').textContent);
+const r = D.report;
+let aiFullFileMode = false;
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+const cls = r.level === 'High' ? 'high' : r.level === 'Medium' ? 'med' : 'low';
+const totalFilesActive = r.nonBaseFileCount || r.fileFindings.length;
+const aiLines = r.totalAiCodeLines || r.totalFlaggedLines || 0;
+const totalCode = r.totalNonBaseLines || 1;
+const oopParts = [];
+if (r.structCount > 0) oopParts.push('struct (' + r.structCount + ')');
+if (r.classCount > 0) oopParts.push('class (' + r.classCount + ')');
+const oopHeaderBadge = oopParts.length ? ' <span class="badge oop">' + oopParts.join(' + ') + '</span>' : '';
+document.getElementById('aiHeader').innerHTML = esc(r.name) + ' <span class="badge ' + cls + '">' + r.score + '% AI Code (' + r.level + ')</span>' + oopHeaderBadge;
+document.getElementById('aiSub').textContent =
+  aiLines + ' / ' + totalCode + ' student code lines (' + r.score + '%) inside ' + (r.flaggedBlocksCount || 0) +
+  ' AI-flagged function/struct block(s) across ' + r.fileFindings.length + ' of ' + totalFilesActive + ' file(s) (comments excluded)';
+
+if (r.oopFindings && r.oopFindings.length > 0) {
+  const oopEl = document.getElementById('oopCard');
+  oopEl.style.display = 'block';
+  oopEl.innerHTML = '<strong style="color:#6b21a8;">Custom Struct / Class Usage Detected (' + r.oopFindings.length + ' declaration(s)):</strong>' +
+    '<div style="margin-top:8px;display:grid;gap:6px;">' +
+    r.oopFindings.map(o =>
+      '<div style="background:#fff;border:1px solid #e9d5ff;border-radius:6px;padding:6px 10px;font-size:12.5px;">' +
+        '<span class="badge oop">' + esc(o.kind + ' ' + o.name) + '</span> ' +
+        '<strong>' + esc(o.relPath) + ':' + o.line + '</strong> &mdash; ' +
+        '<code>' + esc(o.snippet) + '</code>' +
+      '</div>'
+    ).join('') +
+    '</div>';
+}
+
+const catsHtml = Object.entries(r.categoryCounts).map(([k, v]) => '<span class="badge info">' + esc(k) + ': ' + v + ' blocks</span>').join(' ');
+const whyList = (r.whySummary && r.whySummary.length) ? r.whySummary : (r.styleFlags || []);
+const whyHtml = whyList.length
+  ? '<ul style="margin:10px 0 0 18px;font-size:13px;color:#1e293b;line-height:1.55;">' + whyList.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>'
+  : '';
+document.getElementById('signalsCard').innerHTML =
+  '<strong>AI Code Analysis Summary (Comments Ignored &mdash; Code Patterns Only):</strong>' + whyHtml +
+  '<div style="margin-top:10px;">' + (catsHtml || '<span style="color:#64748b;">No AI-flagged code blocks found.</span>') + '</div>';
+
+if (D.linkedPairs.length > 0) {
+  document.getElementById('pairsCard').innerHTML = '<strong>Peer Plagiarism Pairs Involving This Student:</strong><div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;">' +
+    D.linkedPairs.map(lp => '<a class="btn" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;" href="pair-' + lp.pairId + '.html" target="_blank">vs ' + esc(lp.partner) + ' (' + lp.selfPct + '%, ' + lp.linesMatched + ' lines)</a>').join('') +
+    '</div>';
+} else {
+  document.getElementById('pairsCard').style.display = 'none';
+}
+
+function toggleAiView() {
+  aiFullFileMode = !aiFullFileMode;
+  document.getElementById('aiViewBtn').textContent = aiFullFileMode ? 'View: Full Files' : 'View: AI Functions Only';
+  renderAiFiles();
+}
+document.getElementById('aiViewBtn').textContent = 'View: AI Functions Only';
+
+function renderAiFiles() {
+  const fc = document.getElementById('filesContainer');
+  if (!r.fileFindings.length) {
+    fc.innerHTML = '<div class="card" style="color:#64748b;">No AI-generated code functions/blocks detected in this project (comments ignored).</div>';
+    return;
+  }
+  fc.innerHTML = r.fileFindings.map(ff => {
+    const f = D.files[ff.fileId] || { relPath: ff.relPath, lines: [] };
+    const units = ff.aiUnits || [];
+
+    if (!aiFullFileMode) {
+      // Clean block-by-block view showing EVERY AI-flagged function/struct highlighted cleanly
+      const unitCards = units.map((u, ui) => {
+        const hitMap = {};
+        (u.hitLines || []).forEach(h => { hitMap[h.line] = h.why; });
+        const sliceRows = [];
+        for (let ln = u.startLine; ln <= u.endLine; ln++) {
+          const txt = f.lines[ln - 1] || '';
+          const hit = hitMap[ln];
+          const st = hit
+            ? 'background:#fde68a;border-left:4px solid #b45309;font-weight:600;'
+            : 'background:#fefce8;border-left:4px solid #f59e0b;';
+          sliceRows.push('<div class="code-line" style="' + st + '"><span class="ln">' + ln + '</span><span class="lc">' + esc(txt) +
+            (hit ? '<span class="ai-note">' + esc(hit) + '</span>' : '') + '</span></div>');
+        }
+        return '<div style="border:1px solid #fcd34d;border-radius:8px;margin-bottom:12px;overflow:hidden;">' +
+          '<div style="background:#fef3c7;padding:7px 12px;font-size:12px;font-weight:700;color:#78350f;border-bottom:1px solid #fcd34d;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">' +
+            '<span>Block #' + (ui + 1) + ' (Lines ' + u.startLine + '-' + u.endLine + ' &middot; ' + u.codeLineCount + ' code lines): <code>' + esc(u.signature) + '</code></span>' +
+            '<span>' + esc((u.reasons || []).join(' | ')) + '</span>' +
+          '</div>' +
+          '<div class="code-scroll" style="max-height:420px;border:none;border-radius:0;">' + sliceRows.join('') + '</div>' +
+        '</div>';
+      }).join('');
+
+      return '<div class="card"><div style="font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;">' +
+        '<span>' + esc(f.relPath) + '</span>' +
+        '<span class="badge med">' + (ff.aiCodeLines || 0) + ' / ' + (ff.nonBaseLines || f.lines.length) + ' code lines AI-flagged (' + (ff.fileAiPct || 0) + '%)</span>' +
+      '</div>' + unitCards + '</div>';
+    }
+
+    // Full-file view highlighting all AI function ranges cleanly
+    const inAiBlock = {};
+    const hitMap = {};
+    units.forEach(u => {
+      for (let ln = u.startLine; ln <= u.endLine; ln++) inAiBlock[ln] = true;
+      (u.hitLines || []).forEach(h => { hitMap[h.line] = h.why; });
+    });
+    const rows = f.lines.map((txt, idx) => {
+      const ln = idx + 1;
+      const hit = hitMap[ln];
+      const inside = inAiBlock[ln];
+      const st = hit
+        ? 'background:#fde68a;border-left:4px solid #b45309;font-weight:600;'
+        : inside ? 'background:#fefce8;border-left:4px solid #f59e0b;' : '';
+      return '<div class="code-line" style="' + st + '"><span class="ln">' + ln + '</span><span class="lc">' + esc(txt) +
+        (hit ? '<span class="ai-note">' + esc(hit) + '</span>' : '') + '</span></div>';
+    }).join('');
+    return '<div class="card"><div style="font-weight:700;margin-bottom:8px;">' + esc(f.relPath) + ' (' + (ff.aiCodeLines || 0) + ' / ' + (ff.nonBaseLines || f.lines.length) + ' code lines AI-flagged)</div>' +
+      '<div class="code-scroll">' + rows + '</div></div>';
+  }).join('');
+}
+renderAiFiles();
+</script>
+</body>
+</html>

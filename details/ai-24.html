@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>26i-0091-26i-0060 — LocalMOSS AI Usage Audit</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5f9; color: #0f172a; }
+  .top-bar { background: #0f172a; color: #f8fafc; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 3px solid #d97706; }
+  .btn { border: 1px solid #475569; background: #1e293b; color: #fff; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; text-decoration: none; }
+  .btn:hover { background: #334155; }
+  .container { max-width: 1320px; margin: 0 auto; padding: 18px 20px; }
+  .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px 18px; margin-bottom: 14px; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; margin: 2px; }
+  .badge.high { background: #fee2e2; color: #b91c1c; }
+  .badge.med { background: #fef3c7; color: #b45309; }
+  .badge.low { background: #dcfce7; color: #15803d; }
+  .badge.info { background: #e0e7ff; color: #3730a3; }
+  .badge.oop { background: #f3e8ff; color: #7e22ce; border: 1px solid #d8b4fe; }
+  .code-scroll { border: 1px solid #cbd5e1; border-radius: 8px; overflow: auto; max-height: 62vh; background: #fff; font-family: Consolas, monospace; font-size: 12.5px; line-height: 1.48; }
+  .code-line { display: flex; padding-right: 10px; white-space: pre; min-height: 18px; }
+  .ln { width: 48px; min-width: 48px; text-align: right; padding-right: 10px; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; background: #f8fafc; }
+  .lc { padding-left: 10px; flex: 1; }
+  .ai-note { font-size: 10px; background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 3px; margin-left: 10px; font-family: sans-serif; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <div>
+    <div style="font-size:16px;font-weight:700;" id="aiHeader"></div>
+    <div style="font-size:12px;color:#cbd5e1;margin-top:2px;" id="aiSub"></div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <button class="btn" id="aiViewBtn" onclick="toggleAiView()" style="background:#2563eb;border-color:#2563eb;">View: Flagged Snippets Only</button>
+    <a class="btn" href="../report.html">&larr; Main Summary</a>
+    <button class="btn" onclick="window.close()">Close Tab</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="card" id="oopCard" style="display:none;border-color:#d8b4fe;background:#faf5ff;"></div>
+  <div class="card" id="signalsCard"></div>
+  <div class="card" id="pairsCard"></div>
+  <div id="filesContainer"></div>
+</div>
+
+<script id="ai-data" type="application/json">{"report":{"projId":24,"name":"26i-0091-26i-0060","score":17,"level":"Low","structCount":0,"classCount":0,"oopFindings":[],"totalNonBaseLines":1028,"totalAiCodeLines":171,"nonBaseFileCount":19,"totalFlaggedLines":171,"flaggedBlocksCount":4,"totalStrongMarkers":31,"categoryCounts":{"Modern C++ Idiom":2,"Explicit std:: Style":2},"styleFlags":["Uses nullptr / C++ named casts (11x)","Uses nullptr / C++ named casts (8x)","Explicit std:: calls (18x)","Explicit std:: calls (9x)"],"whySummary":["171 of 1028 student code lines (17%) sit inside 4 AI-flagged function/struct block(s) across 4 of 19 file(s).","Uses nullptr / C++ named casts (11x)","Uses nullptr / C++ named casts (8x)","Explicit std:: calls (18x)","Explicit std:: calls (9x)"],"fileFindings":[{"fileId":417,"relPath":"src/core/level.cpp","lineCount":183,"nonBaseLines":128,"aiCodeLines":46,"fileAiPct":36,"flaggedCount":1,"aiUnits":[{"startLine":53,"endLine":117,"signature":"bool loadInitialState(const char* filename, int& playerFloor, int& playerRoom, int& energy, int& time, int& score, char ","codeLineCount":46,"unitScore":14,"categories":["Modern C++ Idiom"],"reasons":["Uses nullptr / C++ named casts (11x)"],"hitLines":[{"line":71,"why":"nullptr / cast"},{"line":75,"why":"nullptr / cast"},{"line":79,"why":"nullptr / cast"},{"line":83,"why":"nullptr / cast"},{"line":87,"why":"nullptr / cast"},{"line":91,"why":"nullptr / cast"},{"line":95,"why":"nullptr / cast"},{"line":99,"why":"nullptr / cast"},{"line":103,"why":"nullptr / cast"},{"line":107,"why":"nullptr / cast"},{"line":111,"why":"nullptr / cast"}]}],"advHeaders":[]},{"fileId":418,"relPath":"src/core/logger.cpp","lineCount":163,"nonBaseLines":105,"aiCodeLines":50,"fileAiPct":48,"flaggedCount":1,"aiUnits":[{"startLine":89,"endLine":162,"signature":"bool loadGameStateFromFile(const char* filename, int& playerFloor, int& playerRoom, int& energy, int& time, int& score, ","codeLineCount":50,"unitScore":14,"categories":["Modern C++ Idiom"],"reasons":["Uses nullptr / C++ named casts (8x)"],"hitLines":[{"line":105,"why":"nullptr / cast"},{"line":109,"why":"nullptr / cast"},{"line":113,"why":"nullptr / cast"},{"line":117,"why":"nullptr / cast"},{"line":121,"why":"nullptr / cast"},{"line":125,"why":"nullptr / cast"},{"line":129,"why":"nullptr / cast"},{"line":137,"why":"nullptr / cast"}]}],"advHeaders":[]},{"fileId":428,"relPath":"tests/test_level.cpp","lineCount":65,"nonBaseLines":38,"aiCodeLines":38,"fileAiPct":100,"flaggedCount":1,"aiUnits":[{"startLine":7,"endLine":65,"signature":"int main() {","codeLineCount":38,"unitScore":14,"categories":["Explicit std:: Style"],"reasons":["Explicit std:: calls (18x)"],"hitLines":[{"line":14,"why":"Explicit std:: API"},{"line":17,"why":"Explicit std:: API"},{"line":19,"why":"Explicit std:: API"},{"line":22,"why":"Explicit std:: API"},{"line":23,"why":"Explicit std:: API"},{"line":31,"why":"Explicit std:: API"}]}],"advHeaders":[]},{"fileId":430,"relPath":"tests/test_physics.cpp","lineCount":43,"nonBaseLines":37,"aiCodeLines":37,"fileAiPct":100,"flaggedCount":1,"aiUnits":[{"startLine":4,"endLine":43,"signature":"int main() {","codeLineCount":37,"unitScore":14,"categories":["Explicit std:: Style"],"reasons":["Explicit std:: calls (9x)"],"hitLines":[{"line":7,"why":"Explicit std:: API"},{"line":10,"why":"Explicit std:: API"},{"line":13,"why":"Explicit std:: API"},{"line":16,"why":"Explicit std:: API"},{"line":22,"why":"Explicit std:: API"},{"line":28,"why":"Explicit std:: API"}]}],"advHeaders":[]}]},"files":{"417":{"id":417,"relPath":"src/core/level.cpp","lines":["#include <iostream>","#include \"level.h\"","#include \"state.h\"","#include \"util.h\"","#include \"config.h\"","#include <fstream>","#include <cstring>","#include <cstdlib>","#include \"physics.h\"","using namespace std;","bool loadBuildingMap(const char* filename,","                    char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],","                    char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],","                    int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]){","    ifstream file(filename);","    if (!file) {","        return false;","    }","    char lines[60][MAX_LINE_LEN];","    int count = 0;","    while ( count<60 && file.getline(lines[count], MAX_LINE_LEN)){","        count++;","    }","    for (int floor = 0; floor < 5; floor++){","        int sourceRow = 14 - (3 * floor); ","        for (int room = 0; room < 3; room++){","            int sourceCol = 20 + (12 * room); ","            char c = lines[sourceRow][sourceCol];","            if (c != CONN_DOOR && c != CONN_WINDOW && c != CONN_LOCKED_DOOR && c != CONN_SOLID_WALL) {                          ","                horizontalConn[floor][room] = CONN_NONE;                          ","            } ","            else {","                horizontalConn[floor][room] = c;","            }","        }","    }","    for (int floor = 1; floor <= 5; floor++){","        for( int room = 1; room<=4 ; room++ ){","            entityCounts[floor-1][room-1] = 0;","            int firstcol = 9+12*(room-1);","            for(int col = firstcol ; col<=(firstcol+10) ; col++) {","                int row = 3+3*(5-floor);","                char c = lines[row][col];","                if ( c!= ' ' ){           ","                    roomEntities[floor-1][room-1][entityCounts[floor-1][room-1]] = c;    ","                    entityCounts[floor-1][room-1]++;","                }","            }","        }","    }","    return true;","}","bool loadInitialState(const char* filename,","                      int& playerFloor, int& playerRoom,","                      int& energy, int& time, int& score,","                      char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,","                      bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft){","    ifstream file(filename);","    if (!file) {","        return false ;","    }","    emergencyTripsLeft = 0;","    inventoryCount = 0;","    for(int i=0; i<MAX_INVENTORY_CAPACITY; i++){","        inventory[i] = ENT_NONE;","    }","    char line[MAX_LINE_LEN];","    while (file.getline(line, MAX_LINE_LEN)){","        trimWhitespace(line);","        const char* value = getValue(line, \"INITIAL_ENERGY:\");","        if (value != nullptr){","            energy = clampInt(atoi(value), 0,MAX_ENERGY);","        }","        value = getValue(line, \"INITIAL_TIME:\");","        if (value != nullptr){","            time = clampInt(atoi(value), 0,MAX_TIME);","        }","        value = getValue(line, \"INITIAL_SCORE:\");","        if (value != nullptr){","            score = atoi(value);","        }","        value = getValue(line, \"PASSENGER_RESCUED:\");","        if (value != nullptr){","            objectives[OBJ_PASSENGER_RESCUED] = stringEquals(value, \"YES\");","        }","        value = getValue(line, \"CAT_RESCUED:\");","        if (value != nullptr){","            objectives[OBJ_CAT_SECURED] = stringEquals(value, \"YES\");","        }","        value = getValue(line, \"CABINET_UNLOCKED:\");","        if (value != nullptr){","            objectives[OBJ_CABINET_UNLOCKED] = stringEquals(value, \"YES\");","        }","        value = getValue(line, \"TRAIN_KEY_COLLECTED:\");","        if (value != nullptr){","            objectives[OBJ_TRAIN_KEY] = stringEquals(value, \"YES\");","        }","        value = getValue(line, \"FUSE_INSTALLED:\");","        if (value != nullptr){","            objectives[OBJ_FUSE_INSTALLED] = stringEquals(value, \"YES\");","        }","        value = getValue(line, \"LIFT_PASS_COLLECTED:\");","        if (value != nullptr){","            objectives[OBJ_LIFT_PASS] = stringEquals(value, \"YES\");","        }","        value = getValue(line, \"TRAIN_PREPARED:\");","        if (value != nullptr){","            objectives[OBJ_TRAIN_PREPARED] = stringEquals(value, \"YES\");","        }","        value = getValue(line, \"START_ROOM:\");","        if (value != nullptr && strlen(value) == 5 && value[0] == 'F' && value[2] == '-' && value[3] == 'R') {","        playerFloor = value[1] - '0' ;","        playerRoom  = value[4] - '0' ;","        }","    }","    return true;","}","const char* getEntityName(char entitySymbol) {","    switch (entitySymbol){","        case ENT_MASTER_KEY: return \"Master Key\";","        case ENT_ENERGY_PACK: return \"Energy Pack\";","        case ENT_EMERGENCY_TOOLKIT: return \"Emergency Toolkit\";","        case ENT_CLUE_4: return \"Clue Digit 4\";","        case ENT_FUSE: return \"Fuse\";","        case ENT_CAT: return \"Stranded Cat\";","        case ENT_CONTROL_PANEL: return \"Control Panel Terminal\";","        case ENT_LIFT_PASS: return \"Lift Pass\";","        case ENT_PASSENGER: return \"Stranded Passenger\";","        case ENT_MEDICAL_KIT: return \"Medical Kit\";","        case ENT_EMERGENCY_CARD: return \"Emergency Access Card\";","        case ENT_CLUE_2: return \"Clue Digit 2\";","        case ENT_CLUE_7: return \"Clue Digit 7\";","        case ENT_CABINET_TRAIN_KEY: return \"Cabinet / Train Key\";","        case ENT_CAT_CARRIER: return \"Cat Carrier\";","        case ENT_OBSERVATION_TOKEN: return \"Observation Token\";","        default: return \"Unknown item\";","    }","}","bool validateStartingRoom(int startFloor, int startRoom , const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1]){","    (void)horizontalConn; ","    if (startFloor < 1 || startFloor > NUM_FLOORS || startRoom < 1 || startRoom > ROOMS_PER_FLOOR ){","        return false;","    }","    return true;","}","","int countReachableRooms(int startFloor, int startRoom,","                        const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1]) {","    if (startFloor < 1 || startFloor > NUM_FLOORS || startRoom < 1 || startRoom > ROOMS_PER_FLOOR) {","        return 0;","    }","","    bool visited[NUM_FLOORS][ROOMS_PER_FLOOR] = {};","    int queueFloor[TOTAL_ROOMS];","    int queueRoom[TOTAL_ROOMS];","    int head = 0;","    int tail = 0;","","    visited[startFloor - 1][startRoom - 1] = true;","    queueFloor[tail] = startFloor;","    queueRoom[tail] = startRoom;","    tail++;","","    while (head < tail) {","        int f = queueFloor[head];","        int r = queueRoom[head];","        head++;","","        for (int nf = 1; nf <= NUM_FLOORS; nf++) {","            for (int nr = 1; nr <= ROOMS_PER_FLOOR; nr++) {","                char connType;","                if (!visited[nf - 1][nr - 1] &&","                    isDirectlyConnected(f, r, nf, nr, horizontalConn, connType)) {","                    visited[nf - 1][nr - 1] = true;","                    queueFloor[tail] = nf;","                    queueRoom[tail] = nr;","                    tail++;","                }","            }","        }","    }","    return tail;","}"]},"418":{"id":418,"relPath":"src/core/logger.cpp","lines":["#include \"logger.h\"","#include \"util.h\"","#include \"state.h\"","#include <fstream>","#include <iostream>","#include <cstring>","#include <cstdlib>","using namespace std;","// File persistence for savegame.txt and game_summary.txt using primitive variables","void writeGameSummaryReport(const char* filename,","                            int score, int remainingEnergy, int remainingTime,","                            const bool objectives[NUM_OBJECTIVES], bool victory) {","    ofstream file(filename);","    if (!file) {","        cout << \"Error: could not write \" << filename << endl;","        return;","    }","    file << \"=== THE LAST TRAIN - GAME SUMMARY ===\" << endl;","    if (victory) {","        file << \"Result: VICTORY\" << endl;","    } ","    else if (remainingEnergy <= 0 || remainingTime <= 0) {","        file << \"Result: DEFEAT\" << endl;","    } ","    else {","        file << \"Result: INCOMPLETE (player quit)\" << endl;","    }","    file << \"Final score: \" << score << endl;","    file << \"Remaining Energy: \" << remainingEnergy << endl;","    file << \"Remaining Time: \" << remainingTime << endl;","","    file << endl << \"--- Objectives ---\" << endl;","    for (int i = 0; i < OBJ_MISSION_WON; i++) {   ","        if (objectives[i]) {","            file << \"[x] \";","        } else {","            file << \"[ ] \";","        }","        file << getObjectiveName(i) << endl;","    }","}","bool saveGameStateToFile(const char* filename,","                         int playerFloor, int playerRoom,","                         int energy, int time, int score,","                         const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,","                         const bool objectives[NUM_OBJECTIVES], int emergencyTripsLeft,","                         const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],","                         const int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]) {","    ofstream file(filename);","    if (!file) {","        return false;","    }","","    file << \"PLAYER_FLOOR: \" << playerFloor << endl;","    file << \"PLAYER_ROOM: \" << playerRoom << endl;","    file << \"ENERGY: \" << energy << endl;","    file << \"TIME: \" << time<< endl;","    file << \"SCORE: \" << score << endl;","    file << \"TRIPS: \" << emergencyTripsLeft << endl;","    file << \"INVENTORY_COUNT: \" << inventoryCount << endl;","","    file << \"INVENTORY: \";","    for (int i = 0; i < inventoryCount; i++){","        file << inventory[i];","    }","    file << endl;","","    file << \"OBJECTIVES: \";","    for (int i = 0; i < NUM_OBJECTIVES; i++){","        if (objectives[i]){","            file << '1';","        } ","        else {","            file << '0';","        }","    }","    file << endl;","    for (int f = 1; f <= 5; f++){","        for (int r = 1; r <= 4; r++){","            file << \"ROOM \" << f << \" \" << r << \": \";","            for (int i = 0; i < entityCounts[f - 1][r - 1]; i++) {","                file << roomEntities[f-1][r-1][i]<< \" \"; ","            }","            file << endl;","        }","    }","    return true;","}","bool loadGameStateFromFile(const char* filename,","                           int& playerFloor, int& playerRoom,","                           int& energy, int& time, int& score,","                           char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,","                           bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft,","                           char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],","                           int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]) {","    ifstream file(filename);","    if (!file) {","        return false;","    }","    inventoryCount = 0;","    char line[MAX_LINE_LEN];","    while (file.getline(line, MAX_LINE_LEN)){","        trimWhitespace(line);","        const char* value = getValue(line, \"PLAYER_FLOOR:\");","        if (value != nullptr) {","            playerFloor = atoi(value);","        }","        value = getValue(line, \"PLAYER_ROOM:\");","        if (value != nullptr) {","            playerRoom = atoi(value);","        }","        value = getValue(line, \"ENERGY:\");","        if (value != nullptr) {","            energy = atoi(value);","        }","        value = getValue(line, \"TIME:\");","        if (value != nullptr) {","            time = atoi(value);","        }","        value = getValue(line, \"SCORE:\");","        if (value != nullptr) {","            score = atoi(value);","        }","        value = getValue(line, \"TRIPS:\");","        if (value != nullptr) {","            emergencyTripsLeft = atoi(value);","        }","        value = getValue(line, \"INVENTORY:\");","        if (value != nullptr) {","            inventoryCount = 0;","            for (int j = 0; value[j] != '\\0' && inventoryCount < MAX_INVENTORY_CAPACITY; j++){","                inventory[j] = value[j];","                inventoryCount++;","            }","        }","        value = getValue(line, \"OBJECTIVES:\");","        if (value != nullptr) {","            for (int i = 0; i < NUM_OBJECTIVES && value[i] != '\\0'; i++){","                objectives[i] = (value[i] == '1');","            }","        }","        if (strncmp(line, \"ROOM \", 5) == 0 && strlen(line) >= 9){","            int f = line[5] - '0';","            int r = line[7] - '0';","            if (f >= 1 && f <= NUM_FLOORS && r >= 1 && r <= ROOMS_PER_FLOOR){","                entityCounts[f - 1][r - 1] = 0;","                for (int k = 0; k < MAX_ENTITIES_PER_ROOM; k++){","                    roomEntities[f - 1][r - 1][k] = ENT_NONE;","                }","                const char* p = line + 9;","                while (*p != '\\0') {","                    if (*p != ' ' && entityCounts[f - 1][r - 1] < MAX_ENTITIES_PER_ROOM){","                        roomEntities[f - 1][r - 1][entityCounts[f - 1][r - 1]] = *p;","                        entityCounts[f - 1][r - 1]++;","                    }","                    p++;","                }","            }","        }","    }","    return true;","}",""]},"428":{"id":428,"relPath":"tests/test_level.cpp","lines":["#include \"level.h\"","#include \"util.h\"","#include \"state.h\"","#include \"config.h\"","#include <iostream>","","int main() {","    // ---------- test 1: the map ----------","    char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1];","    char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM];","    int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR] = { 0 };","","    if (!loadBuildingMap(\"data/building.txt\", horizontalConn, roomEntities, entityCounts)) {","        std::cout << \"Could not load map\\n\";","        return 1;","    }","    std::cout << \"--- doors ---\\n\";","    for (int i = 0; i < 5; i++) {","        std::cout << \"Floor \" << i + 1 << \": [\" << horizontalConn[i][0] << \"][\"","                  << horizontalConn[i][1] << \"][\" << horizontalConn[i][2] << \"]\\n\";","    }","    std::cout << \"--- items in F5-R1 ---\\n\";","    std::cout << \"count: \" << entityCounts[4][0] << \"  items: \"","              << roomEntities[4][0][0] << \" \" << roomEntities[4][0][1] << \"\\n\";","","    // ---------- test 2: the real starting values ----------","    int playerFloor = 1, playerRoom = 1, energy = 0, time = 0, score = 0;","    char inventory[MAX_INVENTORY_CAPACITY];","    int inventoryCount = 5, emergencyTripsLeft = 3;","    bool objectives[NUM_OBJECTIVES] = { false };","    std::cout << \"before: floor=\" << playerFloor << \" room=\" << playerRoom << \"\\n\";","    loadInitialState(\"data/initial-state.txt\", playerFloor, playerRoom, energy, time, score,","                     inventory, inventoryCount, objectives, emergencyTripsLeft);","    std::cout << \"after: floor=\" << playerFloor << \" room=\" << playerRoom << \"\\n\";","    std::cout << \"--- initial-state.txt ---\\n\";","    std::cout << \"energy=\" << energy << \" time=\" << time << \" score=\" << score","              << \" passenger=\" << objectives[OBJ_PASSENGER_RESCUED]","              << \" cat=\" << objectives[OBJ_CAT_SECURED] << \"\\n\"","              << \" inventoryCount=\" << inventoryCount << \" emergencyTripsLeft=\" << emergencyTripsLeft << \"\\n\";","","    // ---------- test 3: a copy of the file with PASSENGER_RESCUED: YES ----------","    bool objectives2[NUM_OBJECTIVES] = { false };","    std::cout << \"before: floor=\" << playerFloor << \" room=\" << playerRoom << \"\\n\";","    loadInitialState(\"data/test-state.txt\", playerFloor, playerRoom, energy, time, score,","                     inventory, inventoryCount, objectives2, emergencyTripsLeft);","    std::cout << \"after: floor=\" << playerFloor << \" room=\" << playerRoom << \"\\n\";","    std::cout << \"--- test-state.txt ---\\n\";","    std::cout << \"passenger=\" << objectives2[OBJ_PASSENGER_RESCUED]","              << \" cat=\" << objectives2[OBJ_CAT_SECURED] << \"\\n\";","","    // ---------- test 4: a file that does not exist ----------","    std::cout << \"--- missing file ---\\n\";","    if (!loadInitialState(\"data/nope.txt\", playerFloor, playerRoom, energy, time, score,","                          inventory, inventoryCount, objectives, emergencyTripsLeft)) {","        std::cout << \"returned false (good)\\n\";","    }","    std::cout << clampInt(150, 0, 100) << \" \" << clampInt(-5, 0, 100) << \" \" << clampInt(42, 0, 100) << \"\\n\";","    std::cout << getEntityName(ENT_FUSE) << \" | \" << getEntityName('Z') << \"\\n\";","    std::cout << validateStartingRoom(3, 2 , horizontalConn) << \" \"","          << validateStartingRoom(0, 1, horizontalConn) << \" \"","          << validateStartingRoom(6, 1, horizontalConn) << \" \"","          << validateStartingRoom(5, 5, horizontalConn) << \" \"","          << validateStartingRoom(5, 4, horizontalConn) << \"\\n\";","    return 0;","}"]},"430":{"id":430,"relPath":"tests/test_physics.cpp","lines":["#include \"physics.h\"","#include <iostream>","","int main() {","    int e = 100, t = 50, s = 0;","    applyResourceDelta(e, t, COST_MOVE_ORDINARY_ENERGY, COST_MOVE_ORDINARY_TIME);","    std::cout << \"after a move:        \" << e << \" \" << t << \"\\n\";","    e = 90; t = 40;","    applyResourceDelta(e, t, BONUS_ENERGY_PACK, 0);","    std::cout << \"pack at 90 energy:   \" << e << \" \" << t << \"\\n\";","    e = 1; t = 1;","    applyResourceDelta(e, t, COST_MOVE_LIFT_ENERGY, COST_MOVE_LIFT_TIME);","    std::cout << \"lift at 1/1:         \" << e << \" \" << t << \"\\n\";","    applyScoreDelta(s, SCORE_KEY_COLLECT);","    applyScoreDelta(s, SCORE_CLUE_FOUND);","    std::cout << \"score after key+clue: \" << s << \"\\n\";","    char inv[MAX_INVENTORY_CAPACITY];","    inv[0] = ENT_MASTER_KEY;","    inv[1] = ENT_FUSE;","    inv[2] = ENT_CAT_CARRIER;      // sits beyond the count on purpose","    int count = 2;","    std::cout << hasItem(inv, count, ENT_FUSE) << \" \"","          << hasItem(inv, count, ENT_MEDICAL_KIT) << \" \"","          << hasItem(inv, count, ENT_CAT_CARRIER) << \"\\n\";","    char inv2[MAX_INVENTORY_CAPACITY];","    int count2 = 0;","    bool ok1 = addItem(inv2, count2, ENT_FUSE);","    std::cout << ok1 << \" count=\" << count2 << \" has fuse=\" << hasItem(inv2, count2, ENT_FUSE) << \"\\n\";","    for (int i = 0; i < MAX_INVENTORY_CAPACITY; i++) addItem(inv2, count2, ENT_MASTER_KEY);","    std::cout << \"full: count=\" << count2 << \" next add=\" << addItem(inv2, count2, ENT_CAT_CARRIER)","          << \" count=\" << count2 << \"\\n\";","    char inv3[MAX_INVENTORY_CAPACITY];","int count3 = 0;","addItem(inv3, count3, ENT_MASTER_KEY);","addItem(inv3, count3, ENT_FUSE);","addItem(inv3, count3, ENT_CAT_CARRIER);","bool r1 = removeItem(inv3, count3, ENT_FUSE);","std::cout << r1 << \" count=\" << count3 << \" items: \" << inv3[0] << inv3[1]","          << \" fuse? \" << hasItem(inv3, count3, ENT_FUSE) << \"\\n\";","bool r2 = removeItem(inv3, count3, ENT_FUSE);","std::cout << r2 << \" count=\" << count3 << \"\\n\";","    return 0;","}"]}},"linkedPairs":[{"pairId":143,"partner":"26I-2606-26I-2614","selfPct":16,"linesMatched":249}]}</script>
+<script>
+const D = JSON.parse(document.getElementById('ai-data').textContent);
+const r = D.report;
+let aiFullFileMode = false;
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+const cls = r.level === 'High' ? 'high' : r.level === 'Medium' ? 'med' : 'low';
+const totalFilesActive = r.nonBaseFileCount || r.fileFindings.length;
+const aiLines = r.totalAiCodeLines || r.totalFlaggedLines || 0;
+const totalCode = r.totalNonBaseLines || 1;
+const oopParts = [];
+if (r.structCount > 0) oopParts.push('struct (' + r.structCount + ')');
+if (r.classCount > 0) oopParts.push('class (' + r.classCount + ')');
+const oopHeaderBadge = oopParts.length ? ' <span class="badge oop">' + oopParts.join(' + ') + '</span>' : '';
+document.getElementById('aiHeader').innerHTML = esc(r.name) + ' <span class="badge ' + cls + '">' + r.score + '% AI Code (' + r.level + ')</span>' + oopHeaderBadge;
+document.getElementById('aiSub').textContent =
+  aiLines + ' / ' + totalCode + ' student code lines (' + r.score + '%) inside ' + (r.flaggedBlocksCount || 0) +
+  ' AI-flagged function/struct block(s) across ' + r.fileFindings.length + ' of ' + totalFilesActive + ' file(s) (comments excluded)';
+
+if (r.oopFindings && r.oopFindings.length > 0) {
+  const oopEl = document.getElementById('oopCard');
+  oopEl.style.display = 'block';
+  oopEl.innerHTML = '<strong style="color:#6b21a8;">Custom Struct / Class Usage Detected (' + r.oopFindings.length + ' declaration(s)):</strong>' +
+    '<div style="margin-top:8px;display:grid;gap:6px;">' +
+    r.oopFindings.map(o =>
+      '<div style="background:#fff;border:1px solid #e9d5ff;border-radius:6px;padding:6px 10px;font-size:12.5px;">' +
+        '<span class="badge oop">' + esc(o.kind + ' ' + o.name) + '</span> ' +
+        '<strong>' + esc(o.relPath) + ':' + o.line + '</strong> &mdash; ' +
+        '<code>' + esc(o.snippet) + '</code>' +
+      '</div>'
+    ).join('') +
+    '</div>';
+}
+
+const catsHtml = Object.entries(r.categoryCounts).map(([k, v]) => '<span class="badge info">' + esc(k) + ': ' + v + ' blocks</span>').join(' ');
+const whyList = (r.whySummary && r.whySummary.length) ? r.whySummary : (r.styleFlags || []);
+const whyHtml = whyList.length
+  ? '<ul style="margin:10px 0 0 18px;font-size:13px;color:#1e293b;line-height:1.55;">' + whyList.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>'
+  : '';
+document.getElementById('signalsCard').innerHTML =
+  '<strong>AI Code Analysis Summary (Comments Ignored &mdash; Code Patterns Only):</strong>' + whyHtml +
+  '<div style="margin-top:10px;">' + (catsHtml || '<span style="color:#64748b;">No AI-flagged code blocks found.</span>') + '</div>';
+
+if (D.linkedPairs.length > 0) {
+  document.getElementById('pairsCard').innerHTML = '<strong>Peer Plagiarism Pairs Involving This Student:</strong><div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;">' +
+    D.linkedPairs.map(lp => '<a class="btn" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;" href="pair-' + lp.pairId + '.html" target="_blank">vs ' + esc(lp.partner) + ' (' + lp.selfPct + '%, ' + lp.linesMatched + ' lines)</a>').join('') +
+    '</div>';
+} else {
+  document.getElementById('pairsCard').style.display = 'none';
+}
+
+function toggleAiView() {
+  aiFullFileMode = !aiFullFileMode;
+  document.getElementById('aiViewBtn').textContent = aiFullFileMode ? 'View: Full Files' : 'View: AI Functions Only';
+  renderAiFiles();
+}
+document.getElementById('aiViewBtn').textContent = 'View: AI Functions Only';
+
+function renderAiFiles() {
+  const fc = document.getElementById('filesContainer');
+  if (!r.fileFindings.length) {
+    fc.innerHTML = '<div class="card" style="color:#64748b;">No AI-generated code functions/blocks detected in this project (comments ignored).</div>';
+    return;
+  }
+  fc.innerHTML = r.fileFindings.map(ff => {
+    const f = D.files[ff.fileId] || { relPath: ff.relPath, lines: [] };
+    const units = ff.aiUnits || [];
+
+    if (!aiFullFileMode) {
+      // Clean block-by-block view showing EVERY AI-flagged function/struct highlighted cleanly
+      const unitCards = units.map((u, ui) => {
+        const hitMap = {};
+        (u.hitLines || []).forEach(h => { hitMap[h.line] = h.why; });
+        const sliceRows = [];
+        for (let ln = u.startLine; ln <= u.endLine; ln++) {
+          const txt = f.lines[ln - 1] || '';
+          const hit = hitMap[ln];
+          const st = hit
+            ? 'background:#fde68a;border-left:4px solid #b45309;font-weight:600;'
+            : 'background:#fefce8;border-left:4px solid #f59e0b;';
+          sliceRows.push('<div class="code-line" style="' + st + '"><span class="ln">' + ln + '</span><span class="lc">' + esc(txt) +
+            (hit ? '<span class="ai-note">' + esc(hit) + '</span>' : '') + '</span></div>');
+        }
+        return '<div style="border:1px solid #fcd34d;border-radius:8px;margin-bottom:12px;overflow:hidden;">' +
+          '<div style="background:#fef3c7;padding:7px 12px;font-size:12px;font-weight:700;color:#78350f;border-bottom:1px solid #fcd34d;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">' +
+            '<span>Block #' + (ui + 1) + ' (Lines ' + u.startLine + '-' + u.endLine + ' &middot; ' + u.codeLineCount + ' code lines): <code>' + esc(u.signature) + '</code></span>' +
+            '<span>' + esc((u.reasons || []).join(' | ')) + '</span>' +
+          '</div>' +
+          '<div class="code-scroll" style="max-height:420px;border:none;border-radius:0;">' + sliceRows.join('') + '</div>' +
+        '</div>';
+      }).join('');
+
+      return '<div class="card"><div style="font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;">' +
+        '<span>' + esc(f.relPath) + '</span>' +
+        '<span class="badge med">' + (ff.aiCodeLines || 0) + ' / ' + (ff.nonBaseLines || f.lines.length) + ' code lines AI-flagged (' + (ff.fileAiPct || 0) + '%)</span>' +
+      '</div>' + unitCards + '</div>';
+    }
+
+    // Full-file view highlighting all AI function ranges cleanly
+    const inAiBlock = {};
+    const hitMap = {};
+    units.forEach(u => {
+      for (let ln = u.startLine; ln <= u.endLine; ln++) inAiBlock[ln] = true;
+      (u.hitLines || []).forEach(h => { hitMap[h.line] = h.why; });
+    });
+    const rows = f.lines.map((txt, idx) => {
+      const ln = idx + 1;
+      const hit = hitMap[ln];
+      const inside = inAiBlock[ln];
+      const st = hit
+        ? 'background:#fde68a;border-left:4px solid #b45309;font-weight:600;'
+        : inside ? 'background:#fefce8;border-left:4px solid #f59e0b;' : '';
+      return '<div class="code-line" style="' + st + '"><span class="ln">' + ln + '</span><span class="lc">' + esc(txt) +
+        (hit ? '<span class="ai-note">' + esc(hit) + '</span>' : '') + '</span></div>';
+    }).join('');
+    return '<div class="card"><div style="font-weight:700;margin-bottom:8px;">' + esc(f.relPath) + ' (' + (ff.aiCodeLines || 0) + ' / ' + (ff.nonBaseLines || f.lines.length) + ' code lines AI-flagged)</div>' +
+      '<div class="code-scroll">' + rows + '</div></div>';
+  }).join('');
+}
+renderAiFiles();
+</script>
+</body>
+</html>

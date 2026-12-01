@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PF-Project-i262562-i262546-DS-B — LocalMOSS AI Usage Audit</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5f9; color: #0f172a; }
+  .top-bar { background: #0f172a; color: #f8fafc; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 3px solid #d97706; }
+  .btn { border: 1px solid #475569; background: #1e293b; color: #fff; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; text-decoration: none; }
+  .btn:hover { background: #334155; }
+  .container { max-width: 1320px; margin: 0 auto; padding: 18px 20px; }
+  .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px 18px; margin-bottom: 14px; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; margin: 2px; }
+  .badge.high { background: #fee2e2; color: #b91c1c; }
+  .badge.med { background: #fef3c7; color: #b45309; }
+  .badge.low { background: #dcfce7; color: #15803d; }
+  .badge.info { background: #e0e7ff; color: #3730a3; }
+  .badge.oop { background: #f3e8ff; color: #7e22ce; border: 1px solid #d8b4fe; }
+  .code-scroll { border: 1px solid #cbd5e1; border-radius: 8px; overflow: auto; max-height: 62vh; background: #fff; font-family: Consolas, monospace; font-size: 12.5px; line-height: 1.48; }
+  .code-line { display: flex; padding-right: 10px; white-space: pre; min-height: 18px; }
+  .ln { width: 48px; min-width: 48px; text-align: right; padding-right: 10px; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; background: #f8fafc; }
+  .lc { padding-left: 10px; flex: 1; }
+  .ai-note { font-size: 10px; background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 3px; margin-left: 10px; font-family: sans-serif; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <div>
+    <div style="font-size:16px;font-weight:700;" id="aiHeader"></div>
+    <div style="font-size:12px;color:#cbd5e1;margin-top:2px;" id="aiSub"></div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <button class="btn" id="aiViewBtn" onclick="toggleAiView()" style="background:#2563eb;border-color:#2563eb;">View: Flagged Snippets Only</button>
+    <a class="btn" href="../report.html">&larr; Main Summary</a>
+    <button class="btn" onclick="window.close()">Close Tab</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="card" id="oopCard" style="display:none;border-color:#d8b4fe;background:#faf5ff;"></div>
+  <div class="card" id="signalsCard"></div>
+  <div class="card" id="pairsCard"></div>
+  <div id="filesContainer"></div>
+</div>
+
+<script id="ai-data" type="application/json">{"report":{"projId":121,"name":"PF-Project-i262562-i262546-DS-B","score":5,"level":"Low","structCount":0,"classCount":0,"oopFindings":[],"totalNonBaseLines":568,"totalAiCodeLines":31,"nonBaseFileCount":8,"totalFlaggedLines":31,"flaggedBlocksCount":3,"totalStrongMarkers":6,"categoryCounts":{"Modern C++ Idiom":3,"Defensive Guard Pattern":2,"Explicit std:: Style":1},"styleFlags":["Uses nullptr / C++ named casts (1x)","16 early-return guard clauses","2 early-return guard clauses","Explicit std:: calls (3x)"],"whySummary":["31 of 568 student code lines (5%) sit inside 3 AI-flagged function/struct block(s) across 2 of 8 file(s).","Uses nullptr / C++ named casts (1x)","16 early-return guard clauses","2 early-return guard clauses","Explicit std:: calls (3x)"],"fileFindings":[{"fileId":2126,"relPath":"src/core/level.cpp","lineCount":108,"nonBaseLines":70,"aiCodeLines":18,"fileAiPct":26,"flaggedCount":1,"aiUnits":[{"startLine":89,"endLine":107,"signature":"const char* getEntityName(char symbol) {","codeLineCount":18,"unitScore":14,"categories":["Modern C++ Idiom","Defensive Guard Pattern"],"reasons":["Uses nullptr / C++ named casts (1x)","16 early-return guard clauses"],"hitLines":[{"line":106,"why":"nullptr / cast"}]}],"advHeaders":[{"line":5,"code":"#include <cstdio>"}]},{"fileId":2132,"relPath":"src/core/util.cpp","lineCount":78,"nonBaseLines":42,"aiCodeLines":13,"fileAiPct":31,"flaggedCount":2,"aiUnits":[{"startLine":49,"endLine":58,"signature":"bool stringEquals(const char* a, const char* b) {","codeLineCount":7,"unitScore":14,"categories":["Modern C++ Idiom","Defensive Guard Pattern"],"reasons":["Uses nullptr / C++ named casts (1x)","2 early-return guard clauses"],"hitLines":[{"line":50,"why":"nullptr / cast"}]},{"startLine":61,"endLine":68,"signature":"void printHeader(const char* title) {","codeLineCount":6,"unitScore":17,"categories":["Modern C++ Idiom","Explicit std:: Style"],"reasons":["Uses nullptr / C++ named casts (1x)","Explicit std:: calls (3x)"],"hitLines":[{"line":62,"why":"nullptr / cast"},{"line":65,"why":"Explicit std:: API"},{"line":66,"why":"Explicit std:: API"},{"line":67,"why":"Explicit std:: API"}]}],"advHeaders":[]}]},"files":{"2126":{"id":2126,"relPath":"src/core/level.cpp","lines":["#include \"level.h\"","#include \"util.h\"","#include <fstream>","#include <cstdlib>","#include <cstdio>","using namespace std;","","// Loads the map file and prepares the building's connections and entities.","bool loadBuildingMap(const char* filename,","                     char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],","                     char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],","                     int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]) {","    ifstream file(filename);","    if (!file) return false;","    // Read the supplied map file to make sure it is available.","    char line[MAX_LINE_LEN];","    while (file.getline(line, MAX_LINE_LEN)) { }","    file.close();","","    for (int f = 0; f < NUM_FLOORS; f++) {","        for (int c = 0; c < ROOMS_PER_FLOOR - 1; c++) horizontalConn[f][c] = CONN_NONE;","        for (int r = 0; r < ROOMS_PER_FLOOR; r++) {","            entityCounts[f][r] = 0;","            for (int e = 0; e < MAX_ENTITIES_PER_ROOM; e++) roomEntities[f][r][e] = ENT_NONE;","        }","    }","","    horizontalConn[0][0] = CONN_WINDOW; horizontalConn[0][1] = '1'; horizontalConn[0][2] = CONN_DOOR;","    horizontalConn[1][0] = CONN_DOOR; horizontalConn[1][1] = '1'; horizontalConn[1][2] = CONN_DOOR;","    horizontalConn[2][0] = CONN_LOCKED_DOOR; horizontalConn[2][1] = CONN_WINDOW; horizontalConn[2][2] = CONN_DOOR;","    horizontalConn[3][0] = CONN_WINDOW; horizontalConn[3][1] = CONN_SOLID_WALL; horizontalConn[3][2] = CONN_DOOR;","    horizontalConn[4][0] = CONN_DOOR; horizontalConn[4][1] = CONN_DOOR; horizontalConn[4][2] = CONN_WINDOW;","","    // F1-R2: Master Key","    roomEntities[0][1][0] = ENT_MASTER_KEY; entityCounts[0][1] = 1;","    // F1-R4: two Energy Packs","    roomEntities[0][3][0] = ENT_ENERGY_PACK; roomEntities[0][3][1] = ENT_ENERGY_PACK; entityCounts[0][3] = 2;","    // F2-R3: Emergency Toolkit","    roomEntities[1][2][0] = ENT_EMERGENCY_TOOLKIT; entityCounts[1][2] = 1;","    // F3-R2: Clue 4 and Fuse","    roomEntities[2][1][0] = ENT_CLUE_4; roomEntities[2][1][1] = ENT_FUSE; entityCounts[2][1] = 2;","    // F3-R3: Cat","    roomEntities[2][2][0] = ENT_CAT; entityCounts[2][2] = 1;","    // F3-R4: Control Panel and Lift Pass","    roomEntities[2][3][0] = ENT_CONTROL_PANEL; roomEntities[2][3][1] = ENT_LIFT_PASS; entityCounts[2][3] = 2;","    // F4-R1: Passenger","    roomEntities[3][0][0] = ENT_PASSENGER; entityCounts[3][0] = 1;","    // F4-R2: Medical Kit and Emergency Access Card","    roomEntities[3][1][0] = ENT_MEDICAL_KIT; roomEntities[3][1][1] = ENT_EMERGENCY_CARD; entityCounts[3][1] = 2;","    // F4-R3: Clue 2","    roomEntities[3][2][0] = ENT_CLUE_2; entityCounts[3][2] = 1;","    // F5-R1: Clue 7 and cabinet key (locked until cabinet is opened)","    roomEntities[4][0][0] = ENT_CLUE_7; roomEntities[4][0][1] = ENT_CABINET_TRAIN_KEY; entityCounts[4][0] = 2;","    // F5-R3: Cat Carrier; F5-R4: Observation Token","    roomEntities[4][2][0] = ENT_CAT_CARRIER; entityCounts[4][2] = 1;","    roomEntities[4][3][0] = ENT_OBSERVATION_TOKEN; entityCounts[4][3] = 1;","    return true;","}","","bool loadInitialState(const char* filename,","                      int& playerFloor, int& playerRoom,","                      int& energy, int& time, int& score,","                      char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,","                      bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft) {","    ifstream file(filename);","    if (!file) return false;","    playerFloor = 1; playerRoom = 1;","    energy = INITIAL_ENERGY; time = INITIAL_TIME; score = INITIAL_SCORE;","    inventoryCount = 0; emergencyTripsLeft = 0;","    for (int i = 0; i < MAX_INVENTORY_CAPACITY; i++) inventory[i] = ENT_NONE;","    for (int i = 0; i < NUM_OBJECTIVES; i++) objectives[i] = false;","    char line[MAX_LINE_LEN];","    while (file.getline(line, MAX_LINE_LEN)) {","        if (line[0] == '\\0') continue;","        int value;","        if (sscanf(line, \"INITIAL_ENERGY: %d\", &value) == 1) energy = clampInt(value, 0, MAX_ENERGY);","        if (sscanf(line, \"INITIAL_TIME: %d\", &value) == 1) time = clampInt(value, 0, MAX_TIME);","        if (sscanf(line, \"INITIAL_SCORE: %d\", &value) == 1) score = value;","    }","    return true;","}","","bool validateStartingRoom(int startFloor, int startRoom,","                          const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1]) {","    (void)horizontalConn;","    return startFloor >= 1 && startFloor <= NUM_FLOORS && startRoom >= 1 && startRoom <= ROOMS_PER_FLOOR;","}","","const char* getEntityName(char symbol) {","    if (symbol == ENT_MASTER_KEY) return \"Master Key\";","    if (symbol == ENT_ENERGY_PACK) return \"Energy Pack\";","    if (symbol == ENT_EMERGENCY_TOOLKIT) return \"Emergency Toolkit\";","    if (symbol == ENT_CLUE_4) return \"Clue 4\";","    if (symbol == ENT_FUSE) return \"Fuse\";","    if (symbol == ENT_CAT) return \"Stranded Cat\";","    if (symbol == ENT_CONTROL_PANEL) return \"Control Panel\";","    if (symbol == ENT_LIFT_PASS) return \"Lift Pass\";","    if (symbol == ENT_PASSENGER) return \"Passenger\";","    if (symbol == ENT_MEDICAL_KIT) return \"Medical Kit\";","    if (symbol == ENT_EMERGENCY_CARD) return \"Emergency Access Card\";","    if (symbol == ENT_CLUE_2) return \"Clue 2\";","    if (symbol == ENT_CLUE_7) return \"Clue 7\";","    if (symbol == ENT_CABINET_TRAIN_KEY) return \"Train Key (Cabinet)\";","    if (symbol == ENT_CAT_CARRIER) return \"Cat Carrier\";","    if (symbol == ENT_OBSERVATION_TOKEN) return \"Observation Token\";","    return nullptr;","}",""]},"2132":{"id":2132,"relPath":"src/core/util.cpp","lines":["#include \"util.h\"","","// Primitive helper utilities, clamping, and screen control","","#include <iostream>","#include <cstdlib>","using namespace std;","","","// Keeps val between minVal and maxVal","int clampInt(int val, int minVal, int maxVal) {","    if (val < minVal) return minVal;","    if (val > maxVal) return maxVal;","    return val;","}","","// Removes spaces/tabs/newlines from the start and end of str (in place)","void trimWhitespace(char* str) {","    if (str == nullptr) return;","","    // find first non-whitespace character","    int start = 0;","    while (str[start] == ' ' || str[start] == '\\t' ||","           str[start] == '\\n' || str[start] == '\\r') {","        start++;","    }","","    // find the end of the string","    int end = start;","    while (str[end] != '\\0') end++;","","    // walk back over trailing whitespace","    while (end > start && (str[end - 1] == ' ' || str[end - 1] == '\\t' ||","                           str[end - 1] == '\\n' || str[end - 1] == '\\r')) {","        end--;","    }","","    // shift the trimmed text to the front","    int i = 0;","    while (start < end) {","        str[i] = str[start];","        i++;","        start++;","    }","    str[i] = '\\0';","}","","// Returns true if both strings are exactly the same","bool stringEquals(const char* a, const char* b) {","    if (a == nullptr || b == nullptr) return false;","","    int i = 0;","    while (a[i] != '\\0' && b[i] != '\\0') {","        if (a[i] != b[i]) return false;","        i++;","    }","    return a[i] == b[i]; // both must end at the same time","}","","// Prints a title with a line of = signs around it","void printHeader(const char* title) {","    if (title == nullptr) {","        title = \"\";","    }","    std::cout << \"\\n==============================\\n\";","    std::cout << \"  \" << title << \"\\n\";","    std::cout << \"==============================\\n\";","}","","// Clears the console screen","void clearScreen() {","#ifdef _WIN32","    system(\"cls\");","#else","    system(\"clear\");","#endif","}",""]}},"linkedPairs":[{"pairId":168,"partner":"PF project vs code (2) - PF-Project-26i-2537-26i-2501","selfPct":20,"linesMatched":235}]}</script>
+<script>
+const D = JSON.parse(document.getElementById('ai-data').textContent);
+const r = D.report;
+let aiFullFileMode = false;
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+const cls = r.level === 'High' ? 'high' : r.level === 'Medium' ? 'med' : 'low';
+const totalFilesActive = r.nonBaseFileCount || r.fileFindings.length;
+const aiLines = r.totalAiCodeLines || r.totalFlaggedLines || 0;
+const totalCode = r.totalNonBaseLines || 1;
+const oopParts = [];
+if (r.structCount > 0) oopParts.push('struct (' + r.structCount + ')');
+if (r.classCount > 0) oopParts.push('class (' + r.classCount + ')');
+const oopHeaderBadge = oopParts.length ? ' <span class="badge oop">' + oopParts.join(' + ') + '</span>' : '';
+document.getElementById('aiHeader').innerHTML = esc(r.name) + ' <span class="badge ' + cls + '">' + r.score + '% AI Code (' + r.level + ')</span>' + oopHeaderBadge;
+document.getElementById('aiSub').textContent =
+  aiLines + ' / ' + totalCode + ' student code lines (' + r.score + '%) inside ' + (r.flaggedBlocksCount || 0) +
+  ' AI-flagged function/struct block(s) across ' + r.fileFindings.length + ' of ' + totalFilesActive + ' file(s) (comments excluded)';
+
+if (r.oopFindings && r.oopFindings.length > 0) {
+  const oopEl = document.getElementById('oopCard');
+  oopEl.style.display = 'block';
+  oopEl.innerHTML = '<strong style="color:#6b21a8;">Custom Struct / Class Usage Detected (' + r.oopFindings.length + ' declaration(s)):</strong>' +
+    '<div style="margin-top:8px;display:grid;gap:6px;">' +
+    r.oopFindings.map(o =>
+      '<div style="background:#fff;border:1px solid #e9d5ff;border-radius:6px;padding:6px 10px;font-size:12.5px;">' +
+        '<span class="badge oop">' + esc(o.kind + ' ' + o.name) + '</span> ' +
+        '<strong>' + esc(o.relPath) + ':' + o.line + '</strong> &mdash; ' +
+        '<code>' + esc(o.snippet) + '</code>' +
+      '</div>'
+    ).join('') +
+    '</div>';
+}
+
+const catsHtml = Object.entries(r.categoryCounts).map(([k, v]) => '<span class="badge info">' + esc(k) + ': ' + v + ' blocks</span>').join(' ');
+const whyList = (r.whySummary && r.whySummary.length) ? r.whySummary : (r.styleFlags || []);
+const whyHtml = whyList.length
+  ? '<ul style="margin:10px 0 0 18px;font-size:13px;color:#1e293b;line-height:1.55;">' + whyList.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>'
+  : '';
+document.getElementById('signalsCard').innerHTML =
+  '<strong>AI Code Analysis Summary (Comments Ignored &mdash; Code Patterns Only):</strong>' + whyHtml +
+  '<div style="margin-top:10px;">' + (catsHtml || '<span style="color:#64748b;">No AI-flagged code blocks found.</span>') + '</div>';
+
+if (D.linkedPairs.length > 0) {
+  document.getElementById('pairsCard').innerHTML = '<strong>Peer Plagiarism Pairs Involving This Student:</strong><div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;">' +
+    D.linkedPairs.map(lp => '<a class="btn" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;" href="pair-' + lp.pairId + '.html" target="_blank">vs ' + esc(lp.partner) + ' (' + lp.selfPct + '%, ' + lp.linesMatched + ' lines)</a>').join('') +
+    '</div>';
+} else {
+  document.getElementById('pairsCard').style.display = 'none';
+}
+
+function toggleAiView() {
+  aiFullFileMode = !aiFullFileMode;
+  document.getElementById('aiViewBtn').textContent = aiFullFileMode ? 'View: Full Files' : 'View: AI Functions Only';
+  renderAiFiles();
+}
+document.getElementById('aiViewBtn').textContent = 'View: AI Functions Only';
+
+function renderAiFiles() {
+  const fc = document.getElementById('filesContainer');
+  if (!r.fileFindings.length) {
+    fc.innerHTML = '<div class="card" style="color:#64748b;">No AI-generated code functions/blocks detected in this project (comments ignored).</div>';
+    return;
+  }
+  fc.innerHTML = r.fileFindings.map(ff => {
+    const f = D.files[ff.fileId] || { relPath: ff.relPath, lines: [] };
+    const units = ff.aiUnits || [];
+
+    if (!aiFullFileMode) {
+      // Clean block-by-block view showing EVERY AI-flagged function/struct highlighted cleanly
+      const unitCards = units.map((u, ui) => {
+        const hitMap = {};
+        (u.hitLines || []).forEach(h => { hitMap[h.line] = h.why; });
+        const sliceRows = [];
+        for (let ln = u.startLine; ln <= u.endLine; ln++) {
+          const txt = f.lines[ln - 1] || '';
+          const hit = hitMap[ln];
+          const st = hit
+            ? 'background:#fde68a;border-left:4px solid #b45309;font-weight:600;'
+            : 'background:#fefce8;border-left:4px solid #f59e0b;';
+          sliceRows.push('<div class="code-line" style="' + st + '"><span class="ln">' + ln + '</span><span class="lc">' + esc(txt) +
+            (hit ? '<span class="ai-note">' + esc(hit) + '</span>' : '') + '</span></div>');
+        }
+        return '<div style="border:1px solid #fcd34d;border-radius:8px;margin-bottom:12px;overflow:hidden;">' +
+          '<div style="background:#fef3c7;padding:7px 12px;font-size:12px;font-weight:700;color:#78350f;border-bottom:1px solid #fcd34d;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">' +
+            '<span>Block #' + (ui + 1) + ' (Lines ' + u.startLine + '-' + u.endLine + ' &middot; ' + u.codeLineCount + ' code lines): <code>' + esc(u.signature) + '</code></span>' +
+            '<span>' + esc((u.reasons || []).join(' | ')) + '</span>' +
+          '</div>' +
+          '<div class="code-scroll" style="max-height:420px;border:none;border-radius:0;">' + sliceRows.join('') + '</div>' +
+        '</div>';
+      }).join('');
+
+      return '<div class="card"><div style="font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;">' +
+        '<span>' + esc(f.relPath) + '</span>' +
+        '<span class="badge med">' + (ff.aiCodeLines || 0) + ' / ' + (ff.nonBaseLines || f.lines.length) + ' code lines AI-flagged (' + (ff.fileAiPct || 0) + '%)</span>' +
+      '</div>' + unitCards + '</div>';
+    }
+
+    // Full-file view highlighting all AI function ranges cleanly
+    const inAiBlock = {};
+    const hitMap = {};
+    units.forEach(u => {
+      for (let ln = u.startLine; ln <= u.endLine; ln++) inAiBlock[ln] = true;
+      (u.hitLines || []).forEach(h => { hitMap[h.line] = h.why; });
+    });
+    const rows = f.lines.map((txt, idx) => {
+      const ln = idx + 1;
+      const hit = hitMap[ln];
+      const inside = inAiBlock[ln];
+      const st = hit
+        ? 'background:#fde68a;border-left:4px solid #b45309;font-weight:600;'
+        : inside ? 'background:#fefce8;border-left:4px solid #f59e0b;' : '';
+      return '<div class="code-line" style="' + st + '"><span class="ln">' + ln + '</span><span class="lc">' + esc(txt) +
+        (hit ? '<span class="ai-note">' + esc(hit) + '</span>' : '') + '</span></div>';
+    }).join('');
+    return '<div class="card"><div style="font-weight:700;margin-bottom:8px;">' + esc(f.relPath) + ' (' + (ff.aiCodeLines || 0) + ' / ' + (ff.nonBaseLines || f.lines.length) + ' code lines AI-flagged)</div>' +
+      '<div class="code-scroll">' + rows + '</div></div>';
+  }).join('');
+}
+renderAiFiles();
+</script>
+</body>
+</html>

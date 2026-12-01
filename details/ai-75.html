@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>i260085-i260006 — LocalMOSS AI Usage Audit</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f1f5f9; color: #0f172a; }
+  .top-bar { background: #0f172a; color: #f8fafc; padding: 12px 20px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; border-bottom: 3px solid #d97706; }
+  .btn { border: 1px solid #475569; background: #1e293b; color: #fff; padding: 6px 12px; border-radius: 6px; cursor: pointer; font-size: 12px; font-weight: 600; text-decoration: none; }
+  .btn:hover { background: #334155; }
+  .container { max-width: 1320px; margin: 0 auto; padding: 18px 20px; }
+  .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 14px 18px; margin-bottom: 14px; }
+  .badge { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; margin: 2px; }
+  .badge.high { background: #fee2e2; color: #b91c1c; }
+  .badge.med { background: #fef3c7; color: #b45309; }
+  .badge.low { background: #dcfce7; color: #15803d; }
+  .badge.info { background: #e0e7ff; color: #3730a3; }
+  .badge.oop { background: #f3e8ff; color: #7e22ce; border: 1px solid #d8b4fe; }
+  .code-scroll { border: 1px solid #cbd5e1; border-radius: 8px; overflow: auto; max-height: 62vh; background: #fff; font-family: Consolas, monospace; font-size: 12.5px; line-height: 1.48; }
+  .code-line { display: flex; padding-right: 10px; white-space: pre; min-height: 18px; }
+  .ln { width: 48px; min-width: 48px; text-align: right; padding-right: 10px; color: #94a3b8; user-select: none; border-right: 1px solid #e2e8f0; background: #f8fafc; }
+  .lc { padding-left: 10px; flex: 1; }
+  .ai-note { font-size: 10px; background: #fef08a; color: #854d0e; padding: 1px 6px; border-radius: 3px; margin-left: 10px; font-family: sans-serif; font-weight: 600; }
+</style>
+</head>
+<body>
+<div class="top-bar">
+  <div>
+    <div style="font-size:16px;font-weight:700;" id="aiHeader"></div>
+    <div style="font-size:12px;color:#cbd5e1;margin-top:2px;" id="aiSub"></div>
+  </div>
+  <div style="display:flex;gap:8px;align-items:center;">
+    <button class="btn" id="aiViewBtn" onclick="toggleAiView()" style="background:#2563eb;border-color:#2563eb;">View: Flagged Snippets Only</button>
+    <a class="btn" href="../report.html">&larr; Main Summary</a>
+    <button class="btn" onclick="window.close()">Close Tab</button>
+  </div>
+</div>
+
+<div class="container">
+  <div class="card" id="oopCard" style="display:none;border-color:#d8b4fe;background:#faf5ff;"></div>
+  <div class="card" id="signalsCard"></div>
+  <div class="card" id="pairsCard"></div>
+  <div id="filesContainer"></div>
+</div>
+
+<script id="ai-data" type="application/json">{"report":{"projId":75,"name":"i260085-i260006","score":12,"level":"Low","structCount":0,"classCount":0,"oopFindings":[],"totalNonBaseLines":889,"totalAiCodeLines":108,"nonBaseFileCount":8,"totalFlaggedLines":108,"flaggedBlocksCount":4,"totalStrongMarkers":12,"categoryCounts":{"Modern C++ Idiom":4,"LLM Helper Decomposition":1,"Defensive Guard Pattern":3},"styleFlags":["Uses nullptr / C++ named casts (2x)","File-local static helper decomposition","Uses nullptr / C++ named casts (7x)","2 early-return guard clauses","3 early-return guard clauses","Defensive (unsigned char) ctype safety cast"],"whySummary":["108 of 889 student code lines (12%) sit inside 4 AI-flagged function/struct block(s) across 2 of 8 file(s).","Uses nullptr / C++ named casts (2x)","File-local static helper decomposition","Uses nullptr / C++ named casts (7x)","2 early-return guard clauses","3 early-return guard clauses","Defensive (unsigned char) ctype safety cast"],"fileFindings":[{"fileId":1342,"relPath":"src/core/level.cpp","lineCount":347,"nonBaseLines":218,"aiCodeLines":55,"fileAiPct":25,"flaggedCount":2,"aiUnits":[{"startLine":39,"endLine":61,"signature":"static int readMapBlock(const char* filename, char lines[MAP_MAX_LINES][MAX_LINE_LEN]) {","codeLineCount":18,"unitScore":20,"categories":["Modern C++ Idiom","LLM Helper Decomposition"],"reasons":["Uses nullptr / C++ named casts (2x)","File-local static helper decomposition"],"hitLines":[{"line":41,"why":"nullptr / cast"},{"line":45,"why":"nullptr / cast"}]},{"startLine":215,"endLine":271,"signature":"bool loadInitialState(const char* filename, int& playerFloor, int& playerRoom, int& energy, int& time, int& score, char ","codeLineCount":37,"unitScore":20,"categories":["Modern C++ Idiom","Defensive Guard Pattern"],"reasons":["Uses nullptr / C++ named casts (7x)","2 early-return guard clauses"],"hitLines":[{"line":220,"why":"nullptr / cast"},{"line":222,"why":"nullptr / cast"},{"line":233,"why":"nullptr / cast"},{"line":235,"why":"nullptr / cast"},{"line":244,"why":"nullptr / cast"},{"line":246,"why":"nullptr / cast"},{"line":248,"why":"nullptr / cast"}]}],"advHeaders":[{"line":9,"code":"#include <cctype>"},{"line":10,"code":"#include <cstdio>"}]},{"fileId":1343,"relPath":"src/core/logger.cpp","lineCount":110,"nonBaseLines":76,"aiCodeLines":53,"fileAiPct":70,"flaggedCount":2,"aiUnits":[{"startLine":10,"endLine":38,"signature":"bool saveGameStateToFile(const char* filename, int playerFloor, int playerRoom, int energy, int time, int score, const c","codeLineCount":19,"unitScore":25,"categories":["Modern C++ Idiom","Defensive Guard Pattern"],"reasons":["Uses nullptr / C++ named casts (2x)","3 early-return guard clauses","Defensive (unsigned char) ctype safety cast"],"hitLines":[{"line":33,"why":"nullptr / cast"},{"line":37,"why":"nullptr / cast"}]},{"startLine":41,"endLine":86,"signature":"bool loadGameStateFromFile(const char* filename, int& playerFloor, int& playerRoom, int& energy, int& time, int& score, ","codeLineCount":34,"unitScore":14,"categories":["Modern C++ Idiom","Defensive Guard Pattern"],"reasons":["Uses nullptr / C++ named casts (1x)","2 early-return guard clauses"],"hitLines":[{"line":74,"why":"nullptr / cast"}]}],"advHeaders":[]}]},"files":{"1342":{"id":1342,"relPath":"src/core/level.cpp","lines":["#include \"level.h\"","#include \"util.h\"","","using namespace std;","","// Modular implementation using primitive arrays for map parsing and verification","","","#include <cctype>","#include <cstdio>","#include <cstdlib>","#include <cstring>","","const int MAP_MAX_LINES = 64;","","static bool isBlankLine(const char* s) {","    for (int i = 0; s[i] != '\\0'; i++) {","        if (s[i] != ' ' && s[i] != '\\t' && s[i] != '\\n' && s[i] != '\\r') return false;","    }","    return true;","}","","","static bool isKnownEntitySymbol(char c) {","    switch (c) {","        case ENT_MASTER_KEY: case ENT_ENERGY_PACK: case ENT_EMERGENCY_TOOLKIT:","        case ENT_CLUE_4: case ENT_FUSE: case ENT_CAT: case ENT_CONTROL_PANEL:","        case ENT_LIFT_PASS: case ENT_PASSENGER: case ENT_MEDICAL_KIT:","        case ENT_EMERGENCY_CARD: case ENT_CLUE_2: case ENT_CLUE_7:","        case ENT_CABINET_TRAIN_KEY: case ENT_CAT_CARRIER: case ENT_OBSERVATION_TOKEN:","            return true;","        default:","            return false;","    }","}","","// Reads the map block: lines from the first non-blank line up to the next blank line.","// Returns the number of lines stored, or -1 if the file cannot be opened.","static int readMapBlock(const char* filename, char lines[MAP_MAX_LINES][MAX_LINE_LEN]) {","    FILE* fp = fopen(filename, \"r\");","    if (fp == nullptr) return -1;","","    int count = 0;","    char buffer[MAX_LINE_LEN];","    while (fgets(buffer, MAX_LINE_LEN, fp) != nullptr) {","        if (isBlankLine(buffer)) {","            if (count > 0) break;      // blank line after the map ends the block","            continue;                  // leading blank lines are skipped","        }","        if (count >= MAP_MAX_LINES) {","            fprintf(stderr, \"Warning: map longer than %d lines; the rest is ignored.\\n\",","                    MAP_MAX_LINES);","            break;","        }","        strncpy(lines[count], buffer, MAX_LINE_LEN - 1);","        lines[count][MAX_LINE_LEN - 1] = '\\0';","        count++;","    }","    fclose(fp);","    return count;","}","","// Finds every \"F<f>-R<r>\" label in the map. Records the name row and label column of each room.","// Returns false if a label is missing, duplicated, out of range, or the grid is misaligned.","static bool findRoomLabels(char lines[MAP_MAX_LINES][MAX_LINE_LEN], int lineCount,","                           int labelLine[NUM_FLOORS][ROOMS_PER_FLOOR],","                           int labelCol[NUM_FLOORS][ROOMS_PER_FLOOR]) {","    bool found[NUM_FLOORS][ROOMS_PER_FLOOR];","    for (int f = 0; f < NUM_FLOORS; f++) {","        for (int r = 0; r < ROOMS_PER_FLOOR; r++) found[f][r] = false;","    }","","    for (int i = 0; i < lineCount; i++) {","        for (int j = 0; lines[i][j] != '\\0'; j++) {","            // Pattern F<digit>-R<digit>. Each check only runs if the previous one passed,","            // so we never read past the string terminator.","            if (lines[i][j] == 'F' && isdigit((unsigned char)lines[i][j + 1]) &&","                lines[i][j + 2] == '-' && lines[i][j + 3] == 'R' &&","                isdigit((unsigned char)lines[i][j + 4])) {","","                int floor = lines[i][j + 1] - '0';","                int room  = lines[i][j + 4] - '0';","                if (!isValidRoom(floor, room)) {","                    fprintf(stderr, \"Error: map label F%d-R%d is out of range.\\n\", floor, room);","                    return false;","                }","                if (found[floor - 1][room - 1]) {","                    fprintf(stderr, \"Error: map label F%d-R%d appears twice.\\n\", floor, room);","                    return false;","                }","                found[floor - 1][room - 1] = true;","                labelLine[floor - 1][room - 1] = i;","                labelCol[floor - 1][room - 1] = j;","            }","        }","    }","","    // Every room must exist, rooms on one floor share a row, and rooms are 12 columns apart","    // (11-character cell + 1-character border).","    for (int f = 0; f < NUM_FLOORS; f++) {","        for (int r = 0; r < ROOMS_PER_FLOOR; r++) {","            if (!found[f][r]) {","                fprintf(stderr, \"Error: map is missing room F%d-R%d.\\n\", f + 1, r + 1);","                return false;","            }","            if (labelLine[f][r] != labelLine[f][0]) {","                fprintf(stderr, \"Error: rooms of F%d are not on one map row.\\n\", f + 1);","                return false;","            }","            if (r > 0 && labelCol[f][r] != labelCol[f][r - 1] + 12) {","                fprintf(stderr, \"Error: F%d-R%d is not aligned with the room grid.\\n\",","                        f + 1, r + 1);","                return false;","            }","        }","    }","    return true;","}","","// Reads item symbols from each room cell on the entity row.","static bool extractEntities(char lines[MAP_MAX_LINES][MAX_LINE_LEN], int lineCount,","                            const int labelLine[NUM_FLOORS][ROOMS_PER_FLOOR],","                            const int labelCol[NUM_FLOORS][ROOMS_PER_FLOOR],","                            char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],","                            int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]) {","    for (int f = 0; f < NUM_FLOORS; f++) {","        for (int r = 0; r < ROOMS_PER_FLOOR; r++) {","            int entityRow = labelLine[f][r] + 1;","            if (entityRow >= lineCount) return false;","","            int start = labelCol[f][r] - 1;   // first column inside the cell","            int end   = labelCol[f][r] + 9;   // last column inside the cell","","            int count = 0;","            for (int col = start; col <= end; col++) {","                char c = lines[entityRow][col];","                if (c == '\\0') break;","                if (c == ' ') continue;","                if (!isKnownEntitySymbol(c)) {","                    fprintf(stderr, \"Warning: unknown map symbol '%c' in F%d-R%d ignored.\\n\",","                            c, f + 1, r + 1);","                    continue;","                }","                if (count >= MAX_ENTITIES_PER_ROOM) {","                    fprintf(stderr, \"Error: too many items in F%d-R%d.\\n\", f + 1, r + 1);","                    return false;","                }","                roomEntities[f][r][count] = c;","                count++;","            }","            entityCounts[f][r] = count;","        }","    }","    return true;","}","","// Reads the D/W/L/# connector between each pair of neighbouring rooms on each floor.","static void extractHorizontalConnections(char lines[MAP_MAX_LINES][MAX_LINE_LEN],","                                         const int labelLine[NUM_FLOORS][ROOMS_PER_FLOOR],","                                         const int labelCol[NUM_FLOORS][ROOMS_PER_FLOOR],","                                         char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1]) {","    for (int f = 0; f < NUM_FLOORS; f++) {","        for (int r = 0; r < ROOMS_PER_FLOOR - 1; r++) {","            char c = lines[labelLine[f][r]][labelCol[f][r] + 10];","            switch (c) {","                case 'D': horizontalConn[f][r] = CONN_DOOR; break;","                case 'W': horizontalConn[f][r] = CONN_WINDOW; break;","                case 'L': horizontalConn[f][r] = CONN_LOCKED_DOOR; break;","                case '#': horizontalConn[f][r] = CONN_SOLID_WALL; break;","                default:  horizontalConn[f][r] = CONN_NONE; break;   // includes lift shaft '1'","            }","        }","    }","}","","// ---------------- Public functions ----------------","","bool isValidRoom(int floor, int room) {","    return floor >= 1 && floor <= NUM_FLOORS && room >= 1 && room <= ROOMS_PER_FLOOR;","}","","bool loadBuildingMap(const char* filename,","                     char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1],","                     char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],","                     int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR]) {","    if (filename == nullptr) return false;","","    static char mapLines[MAP_MAX_LINES][MAX_LINE_LEN];","    int labelLine[NUM_FLOORS][ROOMS_PER_FLOOR];","    int labelCol[NUM_FLOORS][ROOMS_PER_FLOOR];","","    int lineCount = readMapBlock(filename, mapLines);","    if (lineCount <= 0) {","        fprintf(stderr, \"Error: could not read map from %s\\n\", filename);","        return false;","    }","","    // Clear outputs so stale data never survives a failed load.","    for (int f = 0; f < NUM_FLOORS; f++) {","        for (int r = 0; r < ROOMS_PER_FLOOR; r++) {","            entityCounts[f][r] = 0;","            for (int k = 0; k < MAX_ENTITIES_PER_ROOM; k++) roomEntities[f][r][k] = ENT_NONE;","        }","        for (int r = 0; r < ROOMS_PER_FLOOR - 1; r++) horizontalConn[f][r] = CONN_NONE;","    }","","    if (!findRoomLabels(mapLines, lineCount, labelLine, labelCol)) return false;","    if (!extractEntities(mapLines, lineCount, labelLine, labelCol, roomEntities, entityCounts)) {","        return false;","    }","    extractHorizontalConnections(mapLines, labelLine, labelCol, horizontalConn);","    return true;","}","","bool loadInitialState(const char* filename,","                      int& playerFloor, int& playerRoom,","                      int& energy, int& time, int& score,","                      char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,","                      bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft) {","    if (filename == nullptr) return false;","    FILE* fp = fopen(filename, \"r\");","    if (fp == nullptr) return false;","","    // Defaults from config.h. All objectives start false, as the manual specifies.","    energy = INITIAL_ENERGY;","    time = INITIAL_TIME;","    score = INITIAL_SCORE;","    inventoryCount = 0;","    emergencyTripsLeft = 0;     // the Emergency Access Card has not been collected yet","    for (int i = 0; i < NUM_OBJECTIVES; i++) objectives[i] = false;","","    char line[MAX_LINE_LEN];","    while (fgets(line, MAX_LINE_LEN, fp) != nullptr) {","        char* colon = strchr(line, ':');","        if (colon == nullptr) continue;","","        *colon = '\\0';","        char* key = line;","        char* value = colon + 1;","        trimWhitespace(key);","        trimWhitespace(value);","","        if (stringEquals(key, \"INITIAL_ENERGY\")) {","            energy = clampInt((int)strtol(value, nullptr, 10), 0, MAX_ENERGY);","        } else if (stringEquals(key, \"INITIAL_TIME\")) {","            time = clampInt((int)strtol(value, nullptr, 10), 0, MAX_TIME);","        } else if (stringEquals(key, \"INITIAL_SCORE\")) {","            score = (int)strtol(value, nullptr, 10);","        } else if (stringEquals(key, \"START_ROOM\")) {","            // \"PLAYER_SELECTS\" leaves the choice to the player. \"F<f>-R<r>\" fixes it.","            int f = 0, r = 0;","            if (sscanf(value, \"F%d-R%d\", &f, &r) == 2 && isValidRoom(f, r)) {","                playerFloor = f;","                playerRoom = r;","            }","        } else if (stringEquals(key, \"INITIAL_INVENTORY\")) {","            // \"NONE\" contains no item symbols, so only real symbols are added.","            for (int i = 0; value[i] != '\\0'; i++) {","                if (isKnownEntitySymbol(value[i]) && inventoryCount < MAX_INVENTORY_CAPACITY) {","                    inventory[inventoryCount] = value[i];","                    inventoryCount++;","                }","            }","        }","        // MAX_ENERGY, MAX_TIME, and the objective lines are not read from the file:","        // config.h and the manual define them.","    }","","    fclose(fp);","    return true;","}","","char getVerticalConnType(int fromFloor, int fromRoom, int toFloor, int toRoom) {","    if (!isValidRoom(fromFloor, fromRoom) || !isValidRoom(toFloor, toRoom)) return CONN_NONE;","    if (fromFloor == toFloor) return CONN_NONE;","","    int lo = (fromFloor < toFloor) ? fromFloor : toFloor;","    int hi = (fromFloor < toFloor) ? toFloor : fromFloor;","","    // Staircases (Room 1 only): S1 = F1-F2, S2 = F2-F3, S3 = F4-F5.","    if (fromRoom == 1 && toRoom == 1 &&","        ((lo == 1 && hi == 2) || (lo == 2 && hi == 3) || (lo == 4 && hi == 5))) {","        return CONN_STAIRCASE;","    }","","    // Lift 1: Rooms 2 and 3 on Floors 1 and 2.","    if (lo == 1 && hi == 2 &&","        (fromRoom == 2 || fromRoom == 3) && (toRoom == 2 || toRoom == 3)) {","        return CONN_LIFT_1;","    }","","    // Lift 2: Room 4 on Floors 2, 4, and 5 (bypasses Floor 3).","    if (fromRoom == 4 && toRoom == 4 &&","        (fromFloor == 2 || fromFloor == 4 || fromFloor == 5) &&","        (toFloor == 2 || toFloor == 4 || toFloor == 5)) {","        return CONN_LIFT_2;","    }","","    return CONN_NONE;","}","","bool validateStartingRoom(int startFloor, int startRoom,","                          const char horizontalConn[NUM_FLOORS][ROOMS_PER_FLOOR - 1]) {","    if (!isValidRoom(startFloor, startRoom)) return false;","","    int f = startFloor - 1;","    int r = startRoom - 1;","","    // A usable horizontal passage to the left or right on the same floor.","    if (r > 0) {","        char c = horizontalConn[f][r - 1];","        if (c != CONN_NONE && c != CONN_SOLID_WALL) return true;","    }","    if (r < ROOMS_PER_FLOOR - 1) {","        char c = horizontalConn[f][r];","        if (c != CONN_NONE && c != CONN_SOLID_WALL) return true;","    }","","    // Otherwise a staircase or lift from this room counts.","    for (int g = 1; g <= NUM_FLOORS; g++) {","        if (getVerticalConnType(startFloor, startRoom, g, startRoom) != CONN_NONE) return true;","    }","    return false;","}","","const char* getEntityName(char entitySymbol) {","    switch (entitySymbol) {","        case ENT_MASTER_KEY:        return \"Master Key\";","        case ENT_ENERGY_PACK:       return \"Energy Pack\";","        case ENT_EMERGENCY_TOOLKIT: return \"Emergency Toolkit\";","        case ENT_CLUE_4:            return \"Clue Digit 4\";","        case ENT_FUSE:              return \"Fuse\";","        case ENT_CAT:               return \"Stranded Cat\";","        case ENT_CONTROL_PANEL:     return \"Control Panel\";","        case ENT_LIFT_PASS:         return \"Lift Pass\";","        case ENT_PASSENGER:         return \"Injured Passenger\";","        case ENT_MEDICAL_KIT:       return \"Medical Kit\";","        case ENT_EMERGENCY_CARD:    return \"Emergency Access Card\";","        case ENT_CLUE_2:            return \"Clue Digit 2\";","        case ENT_CLUE_7:            return \"Clue Digit 7\";","        case ENT_CABINET_TRAIN_KEY: return \"Cabinet / Train Key\";","        case ENT_CAT_CARRIER:       return \"Cat Carrier\";","        case ENT_OBSERVATION_TOKEN: return \"Observation Token\";","        default:                    return \"Unknown\";","    }","}",""]},"1343":{"id":1343,"relPath":"src/core/logger.cpp","lines":["// File persistence for savegame.txt and game_summary.txt using primitive variables","#include \"logger.h\"","#include \"util.h\"","#include <fstream>","#include <string>","","using namespace std;","","// writes the savegame file ","bool saveGameStateToFile(const char* filename,","                         int playerFloor, int playerRoom,","                         int energy, int time, int score,","                         const char inventory[MAX_INVENTORY_CAPACITY], int inventoryCount,","                         const bool objectives[NUM_OBJECTIVES], int emergencyTripsLeft,","                         const char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],","                         const int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])","{","    if (!filename || inventoryCount < 0 || inventoryCount > MAX_INVENTORY_CAPACITY) return false;","    ofstream out(filename);","    if (!out) return false;","    out << \"LAST_TRAIN_SAVE_V1\\n\" << playerFloor << ' ' << playerRoom << '\\n'","        << energy << ' ' << time << ' ' << score << '\\n'","        << inventoryCount << ' ' << emergencyTripsLeft << '\\n';","    for (int i = 0; i < inventoryCount; ++i) out << inventory[i] << ' ';","    out << '\\n';","    for (int i = 0; i < NUM_OBJECTIVES; ++i) out << (objectives[i] ? 1 : 0) << ' ';","    out << '\\n';","    for (int f = 0; f < NUM_FLOORS; ++f) {","        for (int r = 0; r < ROOMS_PER_FLOOR; ++r) {","            int count = entityCounts[f][r];","            if (count < 0 || count > MAX_ENTITIES_PER_ROOM) return false;","            out << count << ' ';","            for (int e = 0; e < count; ++e) out << static_cast<int>(static_cast<unsigned char>(roomEntities[f][r][e])) << ' ';","            out << '\\n';","        }","    }","    return static_cast<bool>(out);","}","","// loads content back from the savegame file ","bool loadGameStateFromFile(const char* filename,","                           int& playerFloor, int& playerRoom,","                           int& energy, int& time, int& score,","                           char inventory[MAX_INVENTORY_CAPACITY], int& inventoryCount,","                           bool objectives[NUM_OBJECTIVES], int& emergencyTripsLeft,","                           char roomEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM],","                           int entityCounts[NUM_FLOORS][ROOMS_PER_FLOOR])","{","    if (!filename) return false;","    ifstream in(filename);","    if (!in) return false;","    string magic;","    int pf, pr, en, tm, sc, ic, trips;","    if (!(in >> magic) || magic != \"LAST_TRAIN_SAVE_V1\" ||","        !(in >> pf >> pr >> en >> tm >> sc >> ic >> trips)) return false;","    if (pf < 1 || pf > NUM_FLOORS || pr < 1 || pr > ROOMS_PER_FLOOR ||","        en < 0 || en > MAX_ENERGY || tm < 0 || tm > MAX_TIME ||","        ic < 0 || ic > MAX_INVENTORY_CAPACITY || trips < 0 || trips > 3) return false;","    char tempInventory[MAX_INVENTORY_CAPACITY] = {};","    bool tempObjectives[NUM_OBJECTIVES] = {};","    char tempEntities[NUM_FLOORS][ROOMS_PER_FLOOR][MAX_ENTITIES_PER_ROOM] = {};","    int tempCounts[NUM_FLOORS][ROOMS_PER_FLOOR] = {};","    for (int i = 0; i < ic; ++i) if (!(in >> tempInventory[i])) return false;","    for (int i = 0, value; i < NUM_OBJECTIVES; ++i) {","        if (!(in >> value) || (value != 0 && value != 1)) return false;","        tempObjectives[i] = value != 0;","    }","    for (int f = 0; f < NUM_FLOORS; ++f) for (int r = 0; r < ROOMS_PER_FLOOR; ++r) {","        int count;","        if (!(in >> count) || count < 0 || count > MAX_ENTITIES_PER_ROOM) return false;","        tempCounts[f][r] = count;","        for (int e = 0, value; e < count; ++e) {","            if (!(in >> value) || value < 0 || value > 255) return false;","            tempEntities[f][r][e] = static_cast<char>(value);","        }","    }","    playerFloor = pf; playerRoom = pr; energy = en; time = tm; score = sc;","    inventoryCount = ic; emergencyTripsLeft = trips;","    for (int i = 0; i < ic; ++i) inventory[i] = tempInventory[i];","    for (int i = 0; i < NUM_OBJECTIVES; ++i) objectives[i] = tempObjectives[i];","    for (int f = 0; f < NUM_FLOORS; ++f) for (int r = 0; r < ROOMS_PER_FLOOR; ++r) {","        entityCounts[f][r] = tempCounts[f][r];","        for (int e = 0; e < MAX_ENTITIES_PER_ROOM; ++e) roomEntities[f][r][e] = tempEntities[f][r][e];","    }","    return true;","}","","","// writes the game_summary.txt file ","void writeGameSummaryReport(const char* filename, int score, int remainingEnergy,","                            int remainingTime, const bool objectives[NUM_OBJECTIVES], bool victory)","{","    if (!filename) return;","    ofstream out(filename);","    if (!out) return;","    const char* names[NUM_OBJECTIVES] = {","        \"Master Key\", \"Clue 4\", \"Clue 2\", \"Clue 7\", \"Cabinet unlocked\", \"Train Key\",","        \"Fuse collected\", \"Fuse installed\", \"Lift Pass\", \"Lift 2 active\", \"Passenger rescued\",","        \"Cat Carrier\", \"Cat secured\", \"Train prepared\", \"Mission won\", \"Mission failed\"","    };","    out << \"THE LAST TRAIN - FINAL SESSION SUMMARY\\n\"","        << \"Result: \" << (victory ? \"VICTORY\" :","        (objectives[OBJ_MISSION_FAILED] ? \"DEFEAT\" : \"QUIT/ABANDONED\")) << '\\n'","        << \"Score: \" << score << \"\\nRemaining Energy: \" << remainingEnergy","        << \"\\nRemaining Time: \" << remainingTime << \"\\n\\nObjectives:\\n\";","        ","    for (int i = 0; i < NUM_OBJECTIVES; ++i)","        out << (objectives[i] ? \"[X] \" : \"[ ] \") << names[i] << '\\n';","}",""]}},"linkedPairs":[{"pairId":229,"partner":"PF-Project-26i2626-26i2603","selfPct":17,"linesMatched":209},{"pairId":240,"partner":"26i0013-26i0010","selfPct":16,"linesMatched":205}]}</script>
+<script>
+const D = JSON.parse(document.getElementById('ai-data').textContent);
+const r = D.report;
+let aiFullFileMode = false;
+function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+const cls = r.level === 'High' ? 'high' : r.level === 'Medium' ? 'med' : 'low';
+const totalFilesActive = r.nonBaseFileCount || r.fileFindings.length;
+const aiLines = r.totalAiCodeLines || r.totalFlaggedLines || 0;
+const totalCode = r.totalNonBaseLines || 1;
+const oopParts = [];
+if (r.structCount > 0) oopParts.push('struct (' + r.structCount + ')');
+if (r.classCount > 0) oopParts.push('class (' + r.classCount + ')');
+const oopHeaderBadge = oopParts.length ? ' <span class="badge oop">' + oopParts.join(' + ') + '</span>' : '';
+document.getElementById('aiHeader').innerHTML = esc(r.name) + ' <span class="badge ' + cls + '">' + r.score + '% AI Code (' + r.level + ')</span>' + oopHeaderBadge;
+document.getElementById('aiSub').textContent =
+  aiLines + ' / ' + totalCode + ' student code lines (' + r.score + '%) inside ' + (r.flaggedBlocksCount || 0) +
+  ' AI-flagged function/struct block(s) across ' + r.fileFindings.length + ' of ' + totalFilesActive + ' file(s) (comments excluded)';
+
+if (r.oopFindings && r.oopFindings.length > 0) {
+  const oopEl = document.getElementById('oopCard');
+  oopEl.style.display = 'block';
+  oopEl.innerHTML = '<strong style="color:#6b21a8;">Custom Struct / Class Usage Detected (' + r.oopFindings.length + ' declaration(s)):</strong>' +
+    '<div style="margin-top:8px;display:grid;gap:6px;">' +
+    r.oopFindings.map(o =>
+      '<div style="background:#fff;border:1px solid #e9d5ff;border-radius:6px;padding:6px 10px;font-size:12.5px;">' +
+        '<span class="badge oop">' + esc(o.kind + ' ' + o.name) + '</span> ' +
+        '<strong>' + esc(o.relPath) + ':' + o.line + '</strong> &mdash; ' +
+        '<code>' + esc(o.snippet) + '</code>' +
+      '</div>'
+    ).join('') +
+    '</div>';
+}
+
+const catsHtml = Object.entries(r.categoryCounts).map(([k, v]) => '<span class="badge info">' + esc(k) + ': ' + v + ' blocks</span>').join(' ');
+const whyList = (r.whySummary && r.whySummary.length) ? r.whySummary : (r.styleFlags || []);
+const whyHtml = whyList.length
+  ? '<ul style="margin:10px 0 0 18px;font-size:13px;color:#1e293b;line-height:1.55;">' + whyList.map(s => '<li>' + esc(s) + '</li>').join('') + '</ul>'
+  : '';
+document.getElementById('signalsCard').innerHTML =
+  '<strong>AI Code Analysis Summary (Comments Ignored &mdash; Code Patterns Only):</strong>' + whyHtml +
+  '<div style="margin-top:10px;">' + (catsHtml || '<span style="color:#64748b;">No AI-flagged code blocks found.</span>') + '</div>';
+
+if (D.linkedPairs.length > 0) {
+  document.getElementById('pairsCard').innerHTML = '<strong>Peer Plagiarism Pairs Involving This Student:</strong><div style="margin-top:8px;display:flex;flex-wrap:wrap;gap:8px;">' +
+    D.linkedPairs.map(lp => '<a class="btn" style="background:#eff6ff;color:#1d4ed8;border-color:#bfdbfe;" href="pair-' + lp.pairId + '.html" target="_blank">vs ' + esc(lp.partner) + ' (' + lp.selfPct + '%, ' + lp.linesMatched + ' lines)</a>').join('') +
+    '</div>';
+} else {
+  document.getElementById('pairsCard').style.display = 'none';
+}
+
+function toggleAiView() {
+  aiFullFileMode = !aiFullFileMode;
+  document.getElementById('aiViewBtn').textContent = aiFullFileMode ? 'View: Full Files' : 'View: AI Functions Only';
+  renderAiFiles();
+}
+document.getElementById('aiViewBtn').textContent = 'View: AI Functions Only';
+
+function renderAiFiles() {
+  const fc = document.getElementById('filesContainer');
+  if (!r.fileFindings.length) {
+    fc.innerHTML = '<div class="card" style="color:#64748b;">No AI-generated code functions/blocks detected in this project (comments ignored).</div>';
+    return;
+  }
+  fc.innerHTML = r.fileFindings.map(ff => {
+    const f = D.files[ff.fileId] || { relPath: ff.relPath, lines: [] };
+    const units = ff.aiUnits || [];
+
+    if (!aiFullFileMode) {
+      // Clean block-by-block view showing EVERY AI-flagged function/struct highlighted cleanly
+      const unitCards = units.map((u, ui) => {
+        const hitMap = {};
+        (u.hitLines || []).forEach(h => { hitMap[h.line] = h.why; });
+        const sliceRows = [];
+        for (let ln = u.startLine; ln <= u.endLine; ln++) {
+          const txt = f.lines[ln - 1] || '';
+          const hit = hitMap[ln];
+          const st = hit
+            ? 'background:#fde68a;border-left:4px solid #b45309;font-weight:600;'
+            : 'background:#fefce8;border-left:4px solid #f59e0b;';
+          sliceRows.push('<div class="code-line" style="' + st + '"><span class="ln">' + ln + '</span><span class="lc">' + esc(txt) +
+            (hit ? '<span class="ai-note">' + esc(hit) + '</span>' : '') + '</span></div>');
+        }
+        return '<div style="border:1px solid #fcd34d;border-radius:8px;margin-bottom:12px;overflow:hidden;">' +
+          '<div style="background:#fef3c7;padding:7px 12px;font-size:12px;font-weight:700;color:#78350f;border-bottom:1px solid #fcd34d;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">' +
+            '<span>Block #' + (ui + 1) + ' (Lines ' + u.startLine + '-' + u.endLine + ' &middot; ' + u.codeLineCount + ' code lines): <code>' + esc(u.signature) + '</code></span>' +
+            '<span>' + esc((u.reasons || []).join(' | ')) + '</span>' +
+          '</div>' +
+          '<div class="code-scroll" style="max-height:420px;border:none;border-radius:0;">' + sliceRows.join('') + '</div>' +
+        '</div>';
+      }).join('');
+
+      return '<div class="card"><div style="font-weight:700;margin-bottom:10px;display:flex;justify-content:space-between;">' +
+        '<span>' + esc(f.relPath) + '</span>' +
+        '<span class="badge med">' + (ff.aiCodeLines || 0) + ' / ' + (ff.nonBaseLines || f.lines.length) + ' code lines AI-flagged (' + (ff.fileAiPct || 0) + '%)</span>' +
+      '</div>' + unitCards + '</div>';
+    }
+
+    // Full-file view highlighting all AI function ranges cleanly
+    const inAiBlock = {};
+    const hitMap = {};
+    units.forEach(u => {
+      for (let ln = u.startLine; ln <= u.endLine; ln++) inAiBlock[ln] = true;
+      (u.hitLines || []).forEach(h => { hitMap[h.line] = h.why; });
+    });
+    const rows = f.lines.map((txt, idx) => {
+      const ln = idx + 1;
+      const hit = hitMap[ln];
+      const inside = inAiBlock[ln];
+      const st = hit
+        ? 'background:#fde68a;border-left:4px solid #b45309;font-weight:600;'
+        : inside ? 'background:#fefce8;border-left:4px solid #f59e0b;' : '';
+      return '<div class="code-line" style="' + st + '"><span class="ln">' + ln + '</span><span class="lc">' + esc(txt) +
+        (hit ? '<span class="ai-note">' + esc(hit) + '</span>' : '') + '</span></div>';
+    }).join('');
+    return '<div class="card"><div style="font-weight:700;margin-bottom:8px;">' + esc(f.relPath) + ' (' + (ff.aiCodeLines || 0) + ' / ' + (ff.nonBaseLines || f.lines.length) + ' code lines AI-flagged)</div>' +
+      '<div class="code-scroll">' + rows + '</div></div>';
+  }).join('');
+}
+renderAiFiles();
+</script>
+</body>
+</html>
